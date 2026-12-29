@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Tencent HY 3D",
+    "description": "Gere malhas 3D com a sua conta Tencent Cloud HY 3D (SecretId/SecretKey guardados apenas no host). Catálogo dinâmico, dry-run, confirmação explícita de custo, histórico local e visualizador 3D integrado.",
+    "detail": "docs/DETAIL.pt.md"
+  }
+}

@@ -1,0 +1,15 @@
+# Tencent HY 3D — painel de geração de malhas 3D.
+# Credenciais (lidas só no host; nunca no painel):
+#   TENCENTCLOUD_SECRET_ID / TENCENTCLOUD_SECRET_KEY  -> Hy3D 3.1, Hy3D Express e saldo (Cloud API TC3)
+#   TENCENT_TOKENHUB_API_KEY                          -> Hy3D 3.6, 3.6 flash, Polygen Image 3.0/flash (TokenHub Bearer)
+# (Alternativa menos recomendada: secretId/secretKey/tokenhubApiKey na config deste plugin.)
+# Site internacional: tokenhubHost: tokenhub-intl.tencentmaas.com (e ai3dHost conforme a conta).
+- insert:
+    - id: hy3d-panel
+      name: 'dsh-hy3d'
+      config:
+        pollIntervalMs: 5000
+        pollTimeoutMs: 1800000
+        pollMaxNetworkErrors: 5
+        requestTimeoutMs: 60000
+        downloadTimeoutMs: 900000

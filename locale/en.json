@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Tencent HY 3D",
+    "description": "Generate 3D meshes with your own Tencent Cloud HY 3D SecretId/SecretKey, kept on the host. Dynamic model catalog, dry-run, explicit paid confirmation, local history and an embedded 3D viewer.",
+    "detail": "docs/DETAIL.md"
+  }
+}

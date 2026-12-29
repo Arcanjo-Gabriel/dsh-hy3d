@@ -1,0 +1,1218 @@
+{
+  "schemaVersion": 1,
+  "vendor": "Tencent Cloud",
+  "updatedAt": "2026-12-29",
+  "disclaimer": "Os valores em créditos são ESTIMATIVAS locais: a Tencent não publica um endpoint de cotação por modelo/opção. O intervalo min/max foi fornecido pelo utilizador; a repartição base por modo e os acréscimos por opção são heurísticos e podem divergir do custo real. O custo efetivamente descontado é o que a Tencent reportar no fim da tarefa.",
+  "viewerFormats": [
+    "glb",
+    "gltf",
+    "obj",
+    "stl",
+    "fbx"
+  ],
+  "imageLimits": {
+    "formats": [
+      "image/png",
+      "image/jpeg",
+      "image/webp"
+    ],
+    "extensions": [
+      ".png",
+      ".jpg",
+      ".jpeg",
+      ".webp"
+    ],
+    "minSide": 128,
+    "maxSide": 5000,
+    "maxImageBytes": 6291456,
+    "maxBase64Chars": 8388608,
+    "multiViewFormats": [
+      "image/png",
+      "image/jpeg"
+    ],
+    "multiViewMaxImageBytes": 6291456
+  },
+  "models": [
+    {
+      "id": "hy3d-3.6",
+      "name": "Hy3D 3.6",
+      "category": "mesh",
+      "state": "active",
+      "stage": 1,
+      "description": "Malha 3D de alta qualidade a partir de texto, imagem única ou multi-vista, com PBR e texturas até 8K.",
+      "inputs": [
+        "text",
+        "single_image",
+        "multi_view"
+      ],
+      "defaultInput": "text",
+      "modes": [
+        "Normal",
+        "Geometry"
+      ],
+      "defaultMode": "Normal",
+      "inputLimits": {
+        "promptMaxLength": 1024,
+        "maxImageBytes": 6291456,
+        "minSide": 128,
+        "maxSide": 5000,
+        "imageFormats": [
+          "image/png",
+          "image/jpeg",
+          "image/webp"
+        ],
+        "multiViewFormats": [
+          "image/png",
+          "image/jpeg"
+        ],
+        "maxViews": 8,
+        "allowedViewTypes": [
+          "back",
+          "left",
+          "right",
+          "top",
+          "bottom",
+          "left_front",
+          "right_front"
+        ],
+        "supportsImageUrl": true
+      },
+      "parameters": {
+        "face_count": {
+          "type": "integer",
+          "min": 1000,
+          "max": 2000000,
+          "default": 2000000,
+          "label": "Número de faces",
+          "help": "Alvo sugerido de faces (1000–2 000 000). O resultado pode variar conforme a geometria.",
+          "modes": [
+            "Normal",
+            "Geometry"
+          ]
+        },
+        "enable_pbr": {
+          "type": "boolean",
+          "default": false,
+          "label": "Materiais PBR",
+          "modes": [
+            "Normal"
+          ]
+        },
+        "tex_res": {
+          "type": "enum",
+          "values": [
+            "2k",
+            "4k",
+            "8k"
+          ],
+          "default": "4k",
+          "label": "Resolução das texturas",
+          "modes": [
+            "Normal"
+          ]
+        },
+        "tex_fmt": {
+          "type": "enum",
+          "values": [
+            "jpeg",
+            "png",
+            "webp"
+          ],
+          "default": "jpeg",
+          "label": "Formato das texturas",
+          "modes": [
+            "Normal"
+          ]
+        },
+        "seam_less": {
+          "type": "boolean",
+          "default": false,
+          "label": "Texturas sem costuras",
+          "help": "Ligado: prioriza menos costuras; desligado: prioriza detalhe.",
+          "modes": [
+            "Normal"
+          ]
+        },
+        "bake_lighting": {
+          "type": "boolean",
+          "default": false,
+          "label": "Baking de iluminação",
+          "modes": [
+            "Normal"
+          ]
+        },
+        "ao_strength": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0,
+          "label": "Intensidade AO",
+          "help": "Só se aplica a multi-vista no modo Normal. Por omissão 0 (documentação oficial).",
+          "modes": [
+            "Normal"
+          ],
+          "inputs": [
+            "multi_view"
+          ]
+        },
+        "style": {
+          "type": "enum",
+          "values": [
+            "",
+            "qinghuaci",
+            "china_style",
+            "sculpture",
+            "cartoon",
+            "cyberpunk"
+          ],
+          "valueLabels": {
+            "": "Sem estilo",
+            "qinghuaci": "Porcelana azul e branca",
+            "china_style": "Estilo chinês",
+            "sculpture": "Escultura",
+            "cartoon": "Desenho animado",
+            "cyberpunk": "Cyberpunk"
+          },
+          "default": "",
+          "label": "Estilo da textura",
+          "help": "Apenas para entrada de texto; a API rejeita estilo com imagem.",
+          "inputs": [
+            "text"
+          ],
+          "modes": [
+            "Normal",
+            "Geometry"
+          ]
+        },
+        "result_format": {
+          "type": "enum",
+          "values": [
+            "glb",
+            "obj",
+            "stl",
+            "usdz",
+            "fbx"
+          ],
+          "default": "glb",
+          "label": "Formato de saída",
+          "allowByMode": {
+            "Geometry": [
+              "glb",
+              "stl",
+              "usdz",
+              "fbx"
+            ]
+          }
+        }
+      },
+      "exclusions": [
+        {
+          "inputs": [
+            "text",
+            "single_image"
+          ],
+          "message": "Texto e imagem não podem ser combinados neste modelo."
+        },
+        {
+          "inputs": [
+            "text",
+            "multi_view"
+          ],
+          "message": "Texto e multi-vista não podem ser combinados neste modelo."
+        },
+        {
+          "optionSets": {
+            "enable_pbr": true,
+            "tex_res": true,
+            "style": true
+          },
+          "modes": [
+            "Geometry"
+          ],
+          "message": "No modo Geometry (geometria branca) as opções de textura, PBR e estilo não são aplicadas."
+        }
+      ],
+      "pricing": {
+        "currency": "credits",
+        "min": 30,
+        "max": 100,
+        "baseByMode": {
+          "Normal": 55,
+          "Geometry": 35
+        },
+        "addons": [
+          {
+            "id": "pbr",
+            "when": {
+              "option": "enable_pbr",
+              "equals": true,
+              "modes": [
+                "Normal"
+              ]
+            },
+            "credits": 15
+          },
+          {
+            "id": "multi_view",
+            "when": {
+              "input": "multi_view"
+            },
+            "credits": 20
+          },
+          {
+            "id": "high_face_count",
+            "when": {
+              "option": "face_count",
+              "greaterThan": 1000000
+            },
+            "credits": 5
+          },
+          {
+            "id": "tex_8k",
+            "when": {
+              "option": "tex_res",
+              "equals": "8k",
+              "modes": [
+                "Normal"
+              ]
+            },
+            "credits": 5
+          },
+          {
+            "id": "bake_lighting",
+            "when": {
+              "option": "bake_lighting",
+              "equals": true,
+              "modes": [
+                "Normal"
+              ]
+            },
+            "credits": 5
+          }
+        ],
+        "updatedAt": "2026-12-29",
+        "source": "Intervalo 30–100 créditos fornecido pelo utilizador; repartição heurística."
+      },
+      "api": {
+        "transport": "tokenhub-bearer",
+        "confirmed": true,
+        "host": "tokenhub.tencentmaas.com",
+        "submitPath": "/v1/api/3d/submit",
+        "queryPath": "/v1/api/3d/query",
+        "auth": "bearer",
+        "paramStyle": "hy3d36",
+        "apiModel": "hy-3d-3.6",
+        "multiViewStyle": "front-image-url",
+        "requiresUrlsForMultiView": true,
+        "credential": "tokenhub-api-key",
+        "source": "https://cloud.tencent.com/document/product/1823/141364",
+        "reference": "Contrato confirmado na documentação oficial TokenHub (API Key Bearer): POST /v1/api/3d/submit e POST /v1/api/3d/query, model=hy3d-3.6. Requer TENCENT_TOKENHUB_API_KEY apenas no host."
+      }
+    },
+    {
+      "id": "hy3d-3.6-flash",
+      "name": "Hy3D 3.6 flash",
+      "category": "mesh",
+      "state": "active",
+      "stage": 1,
+      "description": "Versão rápida do Hy3D 3.6 para iterar depressa em texto, imagem única ou multi-vista.",
+      "inputs": [
+        "text",
+        "single_image",
+        "multi_view"
+      ],
+      "defaultInput": "text",
+      "modes": [
+        "Normal",
+        "Geometry"
+      ],
+      "defaultMode": "Normal",
+      "inputLimits": {
+        "promptMaxLength": 1024,
+        "maxImageBytes": 6291456,
+        "minSide": 128,
+        "maxSide": 5000,
+        "imageFormats": [
+          "image/png",
+          "image/jpeg",
+          "image/webp"
+        ],
+        "multiViewFormats": [
+          "image/png",
+          "image/jpeg"
+        ],
+        "maxViews": 8,
+        "allowedViewTypes": [
+          "back",
+          "left",
+          "right",
+          "top",
+          "bottom",
+          "left_front",
+          "right_front"
+        ],
+        "supportsImageUrl": true
+      },
+      "parameters": {
+        "face_count": {
+          "type": "integer",
+          "min": 1000,
+          "max": 2000000,
+          "default": 2000000,
+          "label": "Número de faces",
+          "modes": [
+            "Normal",
+            "Geometry"
+          ]
+        },
+        "face_strict_mode": {
+          "type": "boolean",
+          "default": false,
+          "label": "Modo estrito de faces",
+          "modes": [
+            "Normal",
+            "Geometry"
+          ]
+        },
+        "enable_pbr": {
+          "type": "boolean",
+          "default": false,
+          "label": "Materiais PBR",
+          "modes": [
+            "Normal"
+          ]
+        },
+        "tex_res": {
+          "type": "enum",
+          "values": [
+            "2k",
+            "4k"
+          ],
+          "default": "4k",
+          "label": "Resolução das texturas",
+          "modes": [
+            "Normal"
+          ]
+        },
+        "tex_fmt": {
+          "type": "enum",
+          "values": [
+            "jpeg",
+            "png",
+            "webp"
+          ],
+          "default": "jpeg",
+          "label": "Formato das texturas",
+          "modes": [
+            "Normal"
+          ]
+        },
+        "seam_less": {
+          "type": "boolean",
+          "default": false,
+          "label": "Texturas sem costuras",
+          "modes": [
+            "Normal"
+          ]
+        },
+        "bake_lighting": {
+          "type": "boolean",
+          "default": false,
+          "label": "Baking de iluminação",
+          "modes": [
+            "Normal"
+          ]
+        },
+        "ao_strength": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0,
+          "label": "Intensidade AO",
+          "help": "Só se aplica a multi-vista no modo Normal. Por omissão 0 (documentação oficial).",
+          "modes": [
+            "Normal"
+          ],
+          "inputs": [
+            "multi_view"
+          ]
+        },
+        "style": {
+          "type": "enum",
+          "values": [
+            "",
+            "qinghuaci",
+            "china_style",
+            "sculpture",
+            "cartoon",
+            "cyberpunk"
+          ],
+          "valueLabels": {
+            "": "Sem estilo",
+            "qinghuaci": "Porcelana azul e branca",
+            "china_style": "Estilo chinês",
+            "sculpture": "Escultura",
+            "cartoon": "Desenho animado",
+            "cyberpunk": "Cyberpunk"
+          },
+          "default": "",
+          "label": "Estilo da textura",
+          "inputs": [
+            "text"
+          ],
+          "modes": [
+            "Normal",
+            "Geometry"
+          ]
+        },
+        "result_format": {
+          "type": "enum",
+          "values": [
+            "glb",
+            "obj",
+            "stl",
+            "usdz",
+            "fbx"
+          ],
+          "default": "glb",
+          "label": "Formato de saída"
+        },
+        "render_preview": {
+          "type": "boolean",
+          "default": false,
+          "label": "Gerar pré-visualização",
+          "help": "Só se aplica a multi-vista no modo Geometry (documentação oficial).",
+          "modes": [
+            "Geometry"
+          ],
+          "inputs": [
+            "multi_view"
+          ]
+        }
+      },
+      "exclusions": [
+        {
+          "inputs": [
+            "text",
+            "single_image"
+          ],
+          "message": "Texto e imagem não podem ser combinados neste modelo."
+        },
+        {
+          "inputs": [
+            "text",
+            "multi_view"
+          ],
+          "message": "Texto e multi-vista não podem ser combinados neste modelo."
+        },
+        {
+          "optionSets": {
+            "enable_pbr": true,
+            "tex_res": true,
+            "style": true
+          },
+          "modes": [
+            "Geometry"
+          ],
+          "message": "No modo Geometry as opções de textura, PBR e estilo não são aplicadas."
+        }
+      ],
+      "pricing": {
+        "currency": "credits",
+        "min": 25,
+        "max": 65,
+        "baseByMode": {
+          "Normal": 35,
+          "Geometry": 25
+        },
+        "addons": [
+          {
+            "id": "pbr",
+            "when": {
+              "option": "enable_pbr",
+              "equals": true,
+              "modes": [
+                "Normal"
+              ]
+            },
+            "credits": 8
+          },
+          {
+            "id": "multi_view",
+            "when": {
+              "input": "multi_view"
+            },
+            "credits": 12
+          },
+          {
+            "id": "high_face_count",
+            "when": {
+              "option": "face_count",
+              "greaterThan": 1000000
+            },
+            "credits": 4
+          },
+          {
+            "id": "bake_lighting",
+            "when": {
+              "option": "bake_lighting",
+              "equals": true,
+              "modes": [
+                "Normal"
+              ]
+            },
+            "credits": 2
+          }
+        ],
+        "updatedAt": "2026-12-29",
+        "source": "Intervalo 25–65 créditos fornecido pelo utilizador; repartição heurística."
+      },
+      "api": {
+        "transport": "tokenhub-bearer",
+        "confirmed": true,
+        "host": "tokenhub.tencentmaas.com",
+        "submitPath": "/v1/api/3d/submit",
+        "queryPath": "/v1/api/3d/query",
+        "auth": "bearer",
+        "paramStyle": "hy3d36",
+        "apiModel": "hy-3d-3.6-flash",
+        "multiViewStyle": "all-views",
+        "requiresUrlsForMultiView": true,
+        "credential": "tokenhub-api-key",
+        "source": "https://cloud.tencent.com/document/product/1823/142355",
+        "reference": "Contrato confirmado na documentação oficial TokenHub (API Key Bearer): POST /v1/api/3d/submit e POST /v1/api/3d/query, model=hy3d-3.6-flash. Requer TENCENT_TOKENHUB_API_KEY apenas no host."
+      }
+    },
+    {
+      "id": "hy3d-3.1",
+      "name": "Hy3D 3.1",
+      "category": "mesh",
+      "state": "active",
+      "stage": 1,
+      "description": "Modelo profissional (Cloud API ai3d): texto, imagem ou multi-vista (até 8 vistas), com modos Normal, Geometry, Sketch e LowPoly.",
+      "inputs": [
+        "text",
+        "single_image",
+        "multi_view"
+      ],
+      "defaultInput": "text",
+      "modes": [
+        "Normal",
+        "Geometry",
+        "Sketch",
+        "LowPoly"
+      ],
+      "defaultMode": "Normal",
+      "inputLimits": {
+        "promptMaxLength": 1024,
+        "maxImageBytes": 6291456,
+        "minSide": 128,
+        "maxSide": 5000,
+        "imageFormats": [
+          "image/png",
+          "image/jpeg",
+          "image/webp"
+        ],
+        "multiViewFormats": [
+          "image/png",
+          "image/jpeg"
+        ],
+        "maxViews": 8,
+        "allowedViewTypes": [
+          "left",
+          "right",
+          "back",
+          "top",
+          "bottom",
+          "left_front",
+          "right_front"
+        ],
+        "supportsImageUrl": true
+      },
+      "parameters": {
+        "face_count": {
+          "type": "integer",
+          "min": 3000,
+          "max": 1500000,
+          "default": 500000,
+          "label": "Número de faces",
+          "help": "3000–1 500 000. Não tem efeito no modo LowPoly.",
+          "modes": [
+            "Normal",
+            "Geometry",
+            "Sketch"
+          ]
+        },
+        "enable_pbr": {
+          "type": "boolean",
+          "default": false,
+          "label": "Materiais PBR",
+          "modes": [
+            "Normal",
+            "LowPoly"
+          ]
+        },
+        "polygon_type": {
+          "type": "enum",
+          "values": [
+            "triangle",
+            "quadrilateral"
+          ],
+          "valueLabels": {
+            "triangle": "Triângulos",
+            "quadrilateral": "Triângulos e quadriláteros"
+          },
+          "default": "triangle",
+          "label": "Tipo de polígono",
+          "help": "Apenas no modo LowPoly.",
+          "modes": [
+            "LowPoly"
+          ]
+        },
+        "result_format": {
+          "type": "enum",
+          "values": [
+            "glb",
+            "obj",
+            "stl",
+            "usdz",
+            "fbx"
+          ],
+          "default": "glb",
+          "label": "Formato de saída",
+          "help": "glb/obj: o pedido não envia ResultFormat e o resultado predefinido inclui OBJ e GLB. Outros: envia ResultFormat.",
+          "allowByMode": {
+            "Geometry": [
+              "glb",
+              "stl",
+              "usdz",
+              "fbx"
+            ]
+          }
+        }
+      },
+      "exclusions": [
+        {
+          "inputs": [
+            "text",
+            "single_image"
+          ],
+          "exceptModes": [
+            "Sketch"
+          ],
+          "message": "Texto e imagem só podem ser combinados no modo Sketch."
+        },
+        {
+          "inputs": [
+            "text",
+            "multi_view"
+          ],
+          "message": "Texto e multi-vista não podem ser combinados neste modelo."
+        },
+        {
+          "optionSets": {
+            "enable_pbr": true
+          },
+          "modes": [
+            "Geometry"
+          ],
+          "message": "No modo Geometry (geometria branca) o PBR não é aplicado."
+        },
+        {
+          "optionSets": {
+            "face_count": true
+          },
+          "modes": [
+            "LowPoly"
+          ],
+          "message": "No modo LowPoly o número de faces não tem efeito."
+        }
+      ],
+      "pricing": {
+        "currency": "credits",
+        "min": 15,
+        "max": 60,
+        "baseByMode": {
+          "Normal": 30,
+          "Geometry": 18,
+          "Sketch": 22,
+          "LowPoly": 20
+        },
+        "addons": [
+          {
+            "id": "pbr",
+            "when": {
+              "option": "enable_pbr",
+              "equals": true,
+              "modes": [
+                "Normal",
+                "LowPoly"
+              ]
+            },
+            "credits": 10
+          },
+          {
+            "id": "multi_view",
+            "when": {
+              "input": "multi_view"
+            },
+            "credits": 10
+          },
+          {
+            "id": "high_face_count",
+            "when": {
+              "option": "face_count",
+              "greaterThan": 500000
+            },
+            "credits": 5
+          }
+        ],
+        "updatedAt": "2026-12-29",
+        "source": "Intervalo 15–60 créditos fornecido pelo utilizador; repartição heurística."
+      },
+      "api": {
+        "transport": "tc3-cloud-api",
+        "confirmed": true,
+        "host": "ai3d.tencentcloudapi.com",
+        "service": "ai3d",
+        "version": "2025-05-13",
+        "region": "ap-guangzhou",
+        "submitAction": "SubmitHunyuanTo3DProJob",
+        "queryAction": "QueryHunyuanTo3DProJob",
+        "paramStyle": "pro",
+        "apiModel": "3.1",
+        "multiViewMode": "base64-or-url",
+        "source": "https://cloud.tencent.com/document/api/1804/123447"
+      }
+    },
+    {
+      "id": "hy3d-express",
+      "name": "Hy3D Express",
+      "category": "mesh",
+      "state": "active",
+      "stage": 1,
+      "description": "Versão rápida (Cloud API ai3d, ~1 min 30 s): texto ou imagem única, saída GLB/OBJ/STL/USDZ/FBX/MP4.",
+      "inputs": [
+        "text",
+        "single_image"
+      ],
+      "defaultInput": "text",
+      "modes": [
+        "Normal",
+        "Geometry"
+      ],
+      "defaultMode": "Normal",
+      "inputLimits": {
+        "promptMaxLength": 200,
+        "maxImageBytes": 6291456,
+        "minSide": 128,
+        "maxSide": 5000,
+        "imageFormats": [
+          "image/png",
+          "image/jpeg",
+          "image/webp"
+        ],
+        "multiViewFormats": [],
+        "maxViews": 0,
+        "allowedViewTypes": [],
+        "supportsImageUrl": true
+      },
+      "parameters": {
+        "enable_pbr": {
+          "type": "boolean",
+          "default": false,
+          "label": "Materiais PBR",
+          "modes": [
+            "Normal"
+          ]
+        },
+        "result_format": {
+          "type": "enum",
+          "values": [
+            "glb",
+            "obj",
+            "stl",
+            "usdz",
+            "fbx",
+            "mp4"
+          ],
+          "default": "glb",
+          "label": "Formato de saída",
+          "help": "No modo Geometry não é suportado OBJ; use GLB ou outro formato.",
+          "allowByMode": {
+            "Geometry": [
+              "glb",
+              "stl",
+              "usdz",
+              "fbx",
+              "mp4"
+            ]
+          }
+        }
+      },
+      "exclusions": [
+        {
+          "inputs": [
+            "text",
+            "single_image"
+          ],
+          "message": "Texto e imagem não podem ser combinados neste modelo."
+        },
+        {
+          "optionSets": {
+            "enable_pbr": true
+          },
+          "modes": [
+            "Geometry"
+          ],
+          "message": "No modo Geometry (geometria branca) o PBR não é aplicado."
+        }
+      ],
+      "pricing": {
+        "currency": "credits",
+        "min": 15,
+        "max": 25,
+        "baseByMode": {
+          "Normal": 20,
+          "Geometry": 15
+        },
+        "addons": [
+          {
+            "id": "pbr",
+            "when": {
+              "option": "enable_pbr",
+              "equals": true,
+              "modes": [
+                "Normal"
+              ]
+            },
+            "credits": 5
+          }
+        ],
+        "updatedAt": "2026-12-29",
+        "source": "Intervalo 15–25 créditos fornecido pelo utilizador; repartição heurística."
+      },
+      "api": {
+        "transport": "tc3-cloud-api",
+        "confirmed": true,
+        "host": "ai3d.tencentcloudapi.com",
+        "service": "ai3d",
+        "version": "2025-05-13",
+        "region": "ap-guangzhou",
+        "submitAction": "SubmitHunyuanTo3DRapidJob",
+        "queryAction": "QueryHunyuanTo3DRapidJob",
+        "paramStyle": "rapid",
+        "multiViewMode": "unsupported",
+        "source": "https://cloud.tencent.com/document/api/1804/123463"
+      }
+    },
+    {
+      "id": "hy3d-polygen-image-3.0",
+      "name": "Hy3D Polygen Image 3.0",
+      "category": "mesh",
+      "state": "active",
+      "stage": 1,
+      "description": "Gera uma malha low-poly com topologia optimizada a partir de uma única imagem.",
+      "inputs": [
+        "single_image"
+      ],
+      "defaultInput": "single_image",
+      "modes": [
+        "Normal"
+      ],
+      "defaultMode": "Normal",
+      "inputLimits": {
+        "promptMaxLength": 0,
+        "maxImageBytes": 6291456,
+        "minSide": 128,
+        "maxSide": 5000,
+        "imageFormats": [
+          "image/png",
+          "image/jpeg",
+          "image/webp"
+        ],
+        "multiViewFormats": [],
+        "maxViews": 0,
+        "allowedViewTypes": [],
+        "supportsImageUrl": true,
+        "urlOnly": true
+      },
+      "parameters": {
+        "num_of_faces": {
+          "type": "integer",
+          "min": 100,
+          "max": 20000,
+          "default": 10000,
+          "label": "Número de faces alvo",
+          "help": "100–20 000 faces (10 000 por omissão na documentação)."
+        },
+        "polygon_type": {
+          "type": "enum",
+          "values": [
+            "triangle",
+            "quadrilateral"
+          ],
+          "default": "triangle",
+          "valueLabels": {
+            "triangle": "Triângulos",
+            "quadrilateral": "Triângulos e quadriláteros"
+          },
+          "label": "Tipo de polígono"
+        }
+      },
+      "exclusions": [],
+      "pricing": {
+        "currency": "credits",
+        "min": 10,
+        "max": 10,
+        "baseByMode": {
+          "Normal": 10
+        },
+        "addons": [],
+        "updatedAt": "2026-12-29",
+        "source": "10 créditos por geração (valor indicado pelo utilizador)."
+      },
+      "api": {
+        "transport": "tokenhub-bearer",
+        "confirmed": true,
+        "host": "tokenhub.tencentmaas.com",
+        "submitPath": "/v1/api/3d/submit",
+        "queryPath": "/v1/api/3d/query",
+        "auth": "bearer",
+        "paramStyle": "polygen",
+        "apiModel": "hy-3d-polygen-image-3.0",
+        "requiresPublicImageUrl": true,
+        "credential": "tokenhub-api-key",
+        "source": "https://cloud.tencent.com/document/product/1823/138193",
+        "reference": "Contrato confirmado na documentação oficial TokenHub (API Key Bearer): POST /v1/api/3d/submit e /v1/api/3d/query, model=hy-3d-polygen-image-3.0; image_url pública obrigatória; saída com glb_url/obj_url/fbx_url. Requer TENCENT_TOKENHUB_API_KEY apenas no host."
+      }
+    },
+    {
+      "id": "hy3d-polygen-image-3.0-flash",
+      "name": "Hy3D Polygen Image 3.0 flash",
+      "category": "mesh",
+      "state": "active",
+      "stage": 1,
+      "description": "Versão rápida do Polygen Image 3.0: malha low-poly a partir de uma única imagem.",
+      "inputs": [
+        "single_image"
+      ],
+      "defaultInput": "single_image",
+      "modes": [
+        "Normal"
+      ],
+      "defaultMode": "Normal",
+      "inputLimits": {
+        "promptMaxLength": 0,
+        "maxImageBytes": 6291456,
+        "minSide": 128,
+        "maxSide": 5000,
+        "imageFormats": [
+          "image/png",
+          "image/jpeg",
+          "image/webp"
+        ],
+        "multiViewFormats": [],
+        "maxViews": 0,
+        "allowedViewTypes": [],
+        "supportsImageUrl": true,
+        "urlOnly": true
+      },
+      "parameters": {
+        "num_of_faces": {
+          "type": "integer",
+          "min": 100,
+          "max": 20000,
+          "default": 10000,
+          "label": "Número de faces alvo",
+          "help": "100–20 000 faces (10 000 por omissão na documentação)."
+        },
+        "polygon_type": {
+          "type": "enum",
+          "values": [
+            "triangle",
+            "quadrilateral"
+          ],
+          "default": "triangle",
+          "valueLabels": {
+            "triangle": "Triângulos",
+            "quadrilateral": "Triângulos e quadriláteros"
+          },
+          "label": "Tipo de polígono"
+        }
+      },
+      "exclusions": [],
+      "pricing": {
+        "currency": "credits",
+        "min": 10,
+        "max": 10,
+        "baseByMode": {
+          "Normal": 10
+        },
+        "addons": [],
+        "updatedAt": "2026-12-29",
+        "source": "10 créditos por geração (valor indicado pelo utilizador)."
+      },
+      "api": {
+        "transport": "tokenhub-bearer",
+        "confirmed": true,
+        "host": "tokenhub.tencentmaas.com",
+        "submitPath": "/v1/api/3d/submit",
+        "queryPath": "/v1/api/3d/query",
+        "auth": "bearer",
+        "paramStyle": "polygen",
+        "apiModel": "hy-3d-polygen-flash-image-3.0",
+        "requiresPublicImageUrl": true,
+        "credential": "tokenhub-api-key",
+        "source": "https://cloud.tencent.com/document/product/1823/138193",
+        "reference": "Contrato confirmado na documentação oficial TokenHub (API Key Bearer): POST /v1/api/3d/submit e /v1/api/3d/query, model=hy-3d-polygen-flash-image-3.0; image_url pública obrigatória; saída com glb_url/obj_url/fbx_url. Requer TENCENT_TOKENHUB_API_KEY apenas no host."
+      }
+    },
+    {
+      "id": "hy-world-2.1-scene",
+      "name": "Hy-World-2.1-scene",
+      "category": "scene",
+      "state": "prepared",
+      "stage": 2,
+      "description": "Fase 2 — geração de cena 3D interactiva (visualizador de cena a adicionar).",
+      "inputs": [
+        "text",
+        "single_image"
+      ],
+      "defaultInput": "text",
+      "modes": [
+        "Normal"
+      ],
+      "defaultMode": "Normal",
+      "inputLimits": {
+        "promptMaxLength": 600,
+        "maxImageBytes": 6291456,
+        "minSide": 512,
+        "maxSide": 5000,
+        "imageFormats": [
+          "image/png",
+          "image/jpeg",
+          "image/webp"
+        ],
+        "multiViewFormats": [],
+        "maxViews": 0,
+        "allowedViewTypes": [],
+        "supportsImageUrl": true
+      },
+      "parameters": {},
+      "exclusions": [],
+      "pricing": {
+        "currency": "USD",
+        "unit": "usd_per_million_tokens",
+        "usdPerMillionTokens": 1.6,
+        "min": 1.6,
+        "max": 1.6,
+        "updatedAt": "2026-12-29",
+        "source": "1,6 USD por milhão de tokens (valor indicado pelo utilizador); o custo final depende dos tokens consumidos."
+      },
+      "api": {
+        "transport": "unconfirmed-fase-2",
+        "confirmed": false,
+        "reference": "Fase 2. Documentação pública: TokenHub API Key Bearer, POST https://tokenhub.tencentmaas.com/v1/wand/hunyuan-video/world2-scene (modelo hy-world2-scene). Não activar antes de adicionar o visualizador de cena."
+      }
+    },
+    {
+      "id": "hy-world-2.1-panorama",
+      "name": "Hy-World-2.1-panorama",
+      "category": "panorama",
+      "state": "prepared",
+      "stage": 2,
+      "description": "Fase 2 — geração de panorama 360° (visualizador panorâmico a adicionar).",
+      "inputs": [
+        "text",
+        "single_image"
+      ],
+      "defaultInput": "text",
+      "modes": [
+        "Normal"
+      ],
+      "defaultMode": "Normal",
+      "inputLimits": {
+        "promptMaxLength": 600,
+        "maxImageBytes": 6291456,
+        "minSide": 512,
+        "maxSide": 5000,
+        "imageFormats": [
+          "image/png",
+          "image/jpeg",
+          "image/webp"
+        ],
+        "multiViewFormats": [],
+        "maxViews": 0,
+        "allowedViewTypes": [],
+        "supportsImageUrl": true
+      },
+      "parameters": {},
+      "exclusions": [],
+      "pricing": {
+        "currency": "USD",
+        "unit": "usd_per_million_tokens",
+        "usdPerMillionTokens": 1.6,
+        "min": 1.6,
+        "max": 1.6,
+        "updatedAt": "2026-12-29",
+        "source": "1,6 USD por milhão de tokens (valor indicado pelo utilizador); confirmar tarifa específica do panorama antes da Fase 2."
+      },
+      "api": {
+        "transport": "unconfirmed-fase-2",
+        "confirmed": false,
+        "reference": "Fase 2. Consultar a documentação TokenHub do Hy-World 2.1 (panorama) antes de implementar o adaptador e o visualizador 360°."
+      }
+    },
+    {
+      "id": "hy-nomas-v1.0",
+      "name": "Hy-Nomas-v1.0",
+      "category": "mesh",
+      "state": "prepared",
+      "stage": 2,
+      "description": "Fase 2 — modelo preparado no esquema; contrato e visualizador próprios a definir.",
+      "inputs": [
+        "text",
+        "single_image"
+      ],
+      "defaultInput": "text",
+      "modes": [
+        "Normal"
+      ],
+      "defaultMode": "Normal",
+      "inputLimits": {
+        "promptMaxLength": 1024,
+        "maxImageBytes": 6291456,
+        "minSide": 128,
+        "maxSide": 5000,
+        "imageFormats": [
+          "image/png",
+          "image/jpeg",
+          "image/webp"
+        ],
+        "multiViewFormats": [],
+        "maxViews": 0,
+        "allowedViewTypes": [],
+        "supportsImageUrl": false
+      },
+      "parameters": {},
+      "exclusions": [],
+      "pricing": {
+        "currency": "USD",
+        "unit": "usd_per_million_tokens",
+        "usdPerMillionTokens": 1.6,
+        "min": 1.6,
+        "max": 1.6,
+        "updatedAt": "2026-12-29",
+        "source": "1,6 USD por milhão de tokens (valor indicado pelo utilizador)."
+      },
+      "api": {
+        "transport": "unconfirmed-fase-2",
+        "confirmed": false,
+        "reference": "Fase 2. Contrato não fornecido; manter desativado até existir adaptador e visualizador próprios."
+      }
+    }
+  ]
+}

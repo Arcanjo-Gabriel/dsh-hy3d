@@ -1,0 +1,16 @@
+# dependências e artefactos locais
+node_modules/
+build/
+.tools/
+*.tgz
+.npm-cache/
+data/
+
+# executáveis de build específicos da máquina (instale esbuild ou use ESBUILD_BIN)
+tools/esbuild
+tools/esbuild.exe
+
+# sistema / editores
+.DS_Store
+Thumbs.db
+*.log
