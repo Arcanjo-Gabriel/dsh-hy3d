@@ -123,7 +123,7 @@ plugins/dsh-hy3d/
 ├─ docs/{DETAIL,DETAIL.pt,CONTRATOS}.md
 ├─ .github/workflows/test.yml CI (Ubuntu + Windows, Node 22, npm test)
 ├─ test/                     testes Node (host, HTTP, cliente) — sem rede/credenciais
-├─ CHANGELOG.md, icon.svg, LICENSE, README.md
+├─ CHANGELOG.md, THIRD_PARTY_NOTICES.md, icon.svg, LICENSE, README.md
 ```
 
 ### Host ↔ UI
