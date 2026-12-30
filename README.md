@@ -4,7 +4,7 @@ Plugin do DeepSeek Harness (DSH `0.4.0-rc.1`, perfil `dev`/`cad3d`) para gerar m
 
 O painel vive dentro da janela do Harness (aba própria no painel direito + botão «HY 3D» no rodapé da sidebar). Todo o formulário é gerado a partir de [`config/models.json`](config/models.json); não há formulários hardcoded por modelo.
 
-## Estado desta versão (0.3.0)
+## Estado desta versão (0.3.1)
 
 **Todos os 6 modelos da Fase 1 estão funcionais.** Cada um usa o transporte oficial que a Tencent documenta para ele:
 
@@ -29,7 +29,7 @@ Nunca são pedidas, mostradas nem enviadas para a UI. O cliente só recebe boole
 | `TENCENTCLOUD_SECRET_ID` / `TENCENTCLOUD_SECRET_KEY` (aceita também `TENCENT_SECRET_ID`/`TENCENT_SECRET_KEY`) | Hy3D 3.1, Hy3D Express e botão «Saldo real» | `secretId` / `secretKey` |
 | `TENCENT_TOKENHUB_API_KEY` | Hy3D 3.6, 3.6 flash, Polygen Image 3.0 e flash | `tokenhubApiKey` |
 
-1. Defina as variáveis no ambiente do processo do Harness (ou no arranque da aplicação) e recarregue/reinicie o Harness. Pode mudar os nomes lidos com `secretIdEnv`, `secretKeyEnv` e `tokenhubApiKeyEnv` em `cordis.patch.yml`. Dentro do painel existe o botão **«Abrir ficheiro de configuração»**, que abre o `cordis.patch.yml` do perfil ativo no editor predefinido do sistema (e um botão para copiar o caminho); pode aí colar as credenciais no bloco abaixo. Ficam em texto simples no disco — as variáveis de ambiente são a opção mais segura. Depois de editar, recarregue o plugin.
+1. Defina as variáveis no ambiente do processo do Harness (ou no arranque da aplicação) e recarregue/reinicie o Harness. Pode mudar os nomes lidos com `secretIdEnv`, `secretKeyEnv` e `tokenhubApiKeyEnv` em `cordis.patch.yml`. Dentro do painel existe o botão **«Abrir ficheiro de configuração»**, que abre o `cordis.patch.yml` do perfil ativo num editor de texto (e um botão para copiar o caminho); pode aí colar as credenciais no bloco abaixo. Ficam em texto simples no disco — as variáveis de ambiente são a opção mais segura. Depois de editar, recarregue o plugin. O host escolhe o editor por esta ordem: `HY3D_EDITOR` (variável de ambiente com o caminho do executável) → Notepad++ → VS Code → Bloco de Notas; em macOS/Linux usa `open`/`xdg-open`. Se nenhum arrancar, abre o Explorador com o ficheiro selecionado e o painel diz para o abrir manualmente. O painel confirma qual o editor usado (ex.: «Aberto em Notepad: <caminho>»).
 2. **Sites:** por omissão usam-se os endpoints do site chinês indicados na documentação (`ai3d.tencentcloudapi.com`, `tokenhub.tencentmaas.com`). Para o site internacional configure `ai3dHost` e/ou `tokenhubHost` (ex.: `tokenhub-intl.tencentmaas.com`) em `cordis.patch.yml` e use credenciais desse site.
 3. Permissões: activar o serviço 混元生3D (política `QcloudAI3DFullAccess` para subcontas, quando aplicável); a API Key TokenHub requer `QcloudTokenhubFullAccess`/acesso aos modelos. A consulta de saldo precisa adicionalmente de permissão de faturação.
 
@@ -189,7 +189,7 @@ Não existe rota para ler/gravar credenciais nem para as devolver. O token TC3 �
 
 ```powershell
 # a partir da pasta do plugin
-npm test                             # 25 host + 3 HTTP + 2 cliente = 30 testes (sem rede/credenciais)
+npm test                             # 26 host + 3 HTTP + 2 cliente = 31 testes (sem rede/credenciais)
 npm run build:client                 # reconstruir client.js após editar src/client.jsx
 ```
 

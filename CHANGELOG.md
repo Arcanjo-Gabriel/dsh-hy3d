@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1 — 2026-12-30
+
+- **Correção: «Abrir ficheiro de configuração» não fazia nada.** Causa: nesta máquina não existe associação de ficheiros para `.yml`/`.yaml`, e `explorer.exe ficheiro.yml` termina sem abrir nada — além disso o `spawn` falhava de forma assíncrona e o erro era descartado. Agora `openWithSystem` procura um editor utilizável (Notepad++, VS Code, ou `HY3D_EDITOR`), cai no Bloco de Notas do Windows, espera pelo evento `spawn`/`error` real, e só em último recurso abre o Explorador com o ficheiro selecionado. A resposta inclui o editor usado e o painel mostra-o (ou explica que não há editor associado).
+- O painel mostra junto do botão o resultado real da abertura (`Aberto em Notepad: <caminho>`) ou um erro com o caminho para cópia manual, em vez de silêncio.
+- Testes: 26 host + 3 HTTP + 2 cliente = 31 (novo teste de seleção de editor e de propagação de `ENOENT`).
+
 ## 0.3.0 — 2026-12-30
 
 - **Idiomas:** painel disponível em português, inglês, **francês**, **espanhol** e **chinês simplificado**, com seletor no topo: Automático (segue o idioma do Harness), Português, English, Français, Español, 中文. A preferência fica em `localStorage: hy3d.language`; os dicionários são também registados no serviço de locale do host e os metadados do Plugin Manager ganharam `locale/fr.json`, `es.json` e `zh.json`.
