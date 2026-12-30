@@ -201,8 +201,11 @@ const DICT = {
     language: 'Idioma',
     languageAuto: 'Automático (sistema)',
     openConfig: 'Abrir ficheiro de configuração',
-    openConfigHint: 'Abre o cordis.patch.yml do perfil para colar as credenciais e, se for o caso, o host internacional.',
+    openConfigHint: 'Abre o cordis.patch.yml do perfil para colar as credenciais e, se for o caso, o host internacional. Se não abrir nenhum editor, use «Copiar caminho» e abra-o manualmente.',
     openConfigDone: 'Ficheiro aberto no editor predefinido.',
+    openConfigOpened: 'Aberto em {editor}: {path}',
+    openConfigExplorer: 'Sem editor associado a .yml: o Explorador abriu com o ficheiro selecionado — abra-o com o Bloco de Notas ou defina HY3D_EDITOR.',
+    openConfigFailed: 'Não foi possível abrir nenhum editor. Use «Copiar caminho» e abra o ficheiro manualmente.',
     copyPath: 'Copiar caminho',
     copied: 'Caminho copiado',
     configPath: 'Caminho: {path}',
@@ -391,8 +394,11 @@ const DICT = {
     language: 'Language',
     languageAuto: 'Automatic (system)',
     openConfig: 'Open configuration file',
-    openConfigHint: 'Opens the profile cordis.patch.yml so you can paste the credentials and, if needed, the international host.',
+    openConfigHint: 'Opens the profile cordis.patch.yml so you can paste the credentials and, if needed, the international host. If no editor opens, use “Copy path” and open it manually.',
     openConfigDone: 'File opened in the default editor.',
+    openConfigOpened: 'Opened in {editor}: {path}',
+    openConfigExplorer: 'No editor is associated with .yml: Explorer opened with the file selected — open it with Notepad or set HY3D_EDITOR.',
+    openConfigFailed: 'No editor could be opened. Use “Copy path” and open the file manually.',
     copyPath: 'Copy path',
     copied: 'Path copied',
     configPath: 'Path: {path}',
@@ -583,6 +589,9 @@ const DICT = {
     openConfig: 'Ouvrir le fichier de configuration',
     openConfigHint: 'Ouvre le cordis.patch.yml du profil pour coller les identifiants et, si besoin, l’hôte international.',
     openConfigDone: 'Fichier ouvert dans l’éditeur par défaut.',
+    openConfigOpened: 'Ouvert dans {editor} : {path}',
+    openConfigExplorer: 'Aucun éditeur associé à .yml : l’Explorateur a ouvert le dossier avec le fichier sélectionné — ouvrez-le avec le Bloc-notes ou définissez HY3D_EDITOR.',
+    openConfigFailed: 'Aucun éditeur n’a pu être ouvert. Utilisez « Copier le chemin » et ouvrez le fichier manuellement.',
     copyPath: 'Copier le chemin',
     copied: 'Chemin copié',
     configPath: 'Chemin : {path}',
@@ -773,6 +782,9 @@ const DICT = {
     openConfig: 'Abrir archivo de configuración',
     openConfigHint: 'Abre el cordis.patch.yml del perfil para pegar las credenciales y, si hace falta, el host internacional.',
     openConfigDone: 'Archivo abierto en el editor predeterminado.',
+    openConfigOpened: 'Abierto en {editor}: {path}',
+    openConfigExplorer: 'Ningún editor está asociado a .yml: el Explorador abrió con el archivo seleccionado; ábralo con el Bloc de notas o defina HY3D_EDITOR.',
+    openConfigFailed: 'No se pudo abrir ningún editor. Use «Copiar ruta» y abra el archivo manualmente.',
     copyPath: 'Copiar ruta',
     copied: 'Ruta copiada',
     configPath: 'Ruta: {path}',
@@ -963,6 +975,9 @@ const DICT = {
     openConfig: '打开配置文件',
     openConfigHint: '打开配置文件的 cordis.patch.yml，以便粘贴凭据，必要时也可填写国际站点主机。',
     openConfigDone: '已在默认编辑器中打开文件。',
+    openConfigOpened: '已用 {editor} 打开：{path}',
+    openConfigExplorer: '没有与 .yml 关联的编辑器：已在资源管理器中选中该文件 — 请用记事本打开，或设置 HY3D_EDITOR。',
+    openConfigFailed: '无法打开任何编辑器。请使用「复制路径」手动打开文件。',
     copyPath: '复制路径',
     copied: '路径已复制',
     configPath: '路径：{path}',
@@ -1969,11 +1984,13 @@ function App() {
     setOpenConfigNotice(null)
     try {
       const data = await apiJson('/open-config', { method: 'POST', body: '{}' })
-      setOpenConfigNotice(data?.message ?? t('openConfigDone'))
+      if (data?.editor === 'Explorer') setOpenConfigNotice(t('openConfigExplorer'))
+      else if (data?.editor) setOpenConfigNotice(t('openConfigOpened', { editor: data.editor, path: data.path ?? configPath ?? '' }))
+      else setOpenConfigNotice(data?.message ?? t('openConfigDone'))
     } catch (openFailure) {
       const path = openFailure.details?.path
       setError({
-        message: path ? `${openFailure.message} — ${t('configPath', { path })}` : openFailure.message,
+        message: `${t('openConfigFailed')}${path ? ` — ${t('configPath', { path })}` : ''} (${openFailure.message})`,
         code: openFailure.code,
         details: openFailure.details,
       })

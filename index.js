@@ -85,15 +85,89 @@ export function resolveProfilePatchPath(env = process.env) {
   return path.join(profileDir, 'cordis.patch.yml')
 }
 
-/** Abre um ficheiro no programa predefinido do sistema (sem shell, sem interpretar o caminho). */
-export function openWithSystem(filePath, { platform = process.platform, spawnImpl = spawn } = {}) {
-  const child = platform === 'win32'
-    ? spawnImpl('explorer.exe', [filePath], { detached: true, stdio: 'ignore', windowsHide: true })
-    : platform === 'darwin'
-      ? spawnImpl('open', [filePath], { detached: true, stdio: 'ignore' })
-      : spawnImpl('xdg-open', [filePath], { detached: true, stdio: 'ignore' })
-  if (child && typeof child.unref === 'function') child.unref()
-  return true
+const WINDOWS_EDITOR_CANDIDATES = [
+  { name: 'Notepad++', path: 'C:\\Program Files\\Notepad++\\notepad++.exe' },
+  { name: 'Notepad++', path: 'C:\\Program Files (x86)\\Notepad++\\notepad++.exe' },
+  { name: 'VS Code', path: 'C:\\Program Files\\Microsoft VS Code\\Code.exe' },
+  { name: 'VS Code', path: 'C:\\Program Files (x86)\\Microsoft VS Code\\Code.exe' },
+]
+
+/**
+ * Escolhe um editor utilizável. No Windows o `.yml` pode não ter associação
+ * nenhuma (nesse caso `explorer.exe ficheiro.yml` não faz nada), por isso
+ * procura-se primeiro um editor conhecido instalado.
+ */
+export function resolveEditor({ platform = process.platform, env = process.env, exists = fs.existsSync } = {}) {
+  const configured = typeof env.HY3D_EDITOR === 'string' && env.HY3D_EDITOR.trim().length > 0 ? env.HY3D_EDITOR.trim() : null
+  if (configured) return { command: configured, args: [], name: path.basename(configured), source: 'HY3D_EDITOR' }
+  if (platform === 'win32') {
+    for (const candidate of WINDOWS_EDITOR_CANDIDATES) {
+      if (exists(candidate.path)) return { command: candidate.path, args: [], name: candidate.name, source: 'installed' }
+    }
+    const localAppData = env.LOCALAPPDATA ? path.join(env.LOCALAPPDATA, 'Programs', 'Microsoft VS Code', 'Code.exe') : null
+    if (localAppData && exists(localAppData)) return { command: localAppData, args: [], name: 'VS Code', source: 'installed' }
+    const notepad = path.join(env.SystemRoot ?? 'C:\\Windows', 'System32', 'notepad.exe')
+    if (exists(notepad)) return { command: notepad, args: [], name: 'Notepad', source: 'fallback' }
+    return { command: 'explorer.exe', args: [], name: 'Explorer', source: 'shell' }
+  }
+  if (platform === 'darwin') return { command: 'open', args: [], name: 'open', source: 'shell' }
+  return { command: 'xdg-open', args: [], name: 'xdg-open', source: 'shell' }
+}
+
+/**
+ * Abre um ficheiro num editor (sem shell e sem interpretar o caminho).
+ * Devolve {ok, editor} ou lança um erro com a causa real — o `spawn` falha de
+ * forma assíncrona, por isso espera-se um pouco para apanhar ENOENT.
+ */
+export async function openWithSystem(filePath, {
+  platform = process.platform,
+  env = process.env,
+  spawnImpl = spawn,
+  exists = fs.existsSync,
+  settleMs = 350,
+} = {}) {
+  const editor = resolveEditor({ platform, env, exists })
+  if (!editor) throw new Error('Nenhum editor disponível')
+  const attempt = (command, args, name, source) => new Promise((resolve, reject) => {
+    let settled = false
+    let child
+    try {
+      child = spawnImpl(command, [...args, filePath], { detached: true, stdio: 'ignore', windowsHide: false })
+    } catch (error) {
+      reject(new Error(`${name}: ${error?.message ?? error}`))
+      return
+    }
+    child.once('error', (error) => {
+      if (settled) return
+      settled = true
+      reject(new Error(`${name} não arrancou (${error?.code ?? error?.message ?? error})`))
+    })
+    child.once('spawn', () => {
+      if (settled) return
+      settled = true
+      if (typeof child.unref === 'function') child.unref()
+      resolve({ ok: true, editor: name, source, command })
+    })
+    setTimeout(() => {
+      if (settled) return
+      settled = true
+      if (typeof child.unref === 'function') child.unref()
+      resolve({ ok: true, editor: name, source, command })
+    }, settleMs).unref?.()
+  })
+
+  try {
+    return await attempt(editor.command, editor.args, editor.name, editor.source)
+  } catch (error) {
+    // Último recurso no Windows: mostrar o ficheiro selecionado no Explorador,
+    // que funciona mesmo sem associação para .yml.
+    if (platform === 'win32') {
+      try {
+        return await attempt('explorer.exe', ['/select,'], 'Explorer', 'shell')
+      } catch { /* cair no erro original */ }
+    }
+    throw error
+  }
 }
 
 function sendJson(res, status, payload) {
@@ -350,8 +424,9 @@ export function apply(ctx, config = {}) {
           return
         }
         const opener = typeof config.openConfig === 'function' ? config.openConfig : openWithSystem
+        let opened = null
         try {
-          await opener(configPath)
+          opened = await opener(configPath)
         } catch (error) {
           sendJson(res, 500, {
             error: `Não foi possível abrir o ficheiro no editor predefinido: ${error?.message ?? error}`,
@@ -360,7 +435,14 @@ export function apply(ctx, config = {}) {
           })
           return
         }
-        sendJson(res, 200, { ok: true, opened: true, path: configPath })
+        const editorName = opened && typeof opened === 'object' && typeof opened.editor === 'string' ? opened.editor : null
+        sendJson(res, 200, {
+          ok: true,
+          opened: true,
+          path: configPath,
+          editor: editorName,
+          message: editorName ? `Aberto em ${editorName}: ${configPath}` : `Ficheiro aberto: ${configPath}`,
+        })
       }),
     }, 'open-config')
 

@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
+import { EventEmitter } from 'node:events'
 import { fileURLToPath } from 'node:url'
 import { loadCatalog, getModel } from '../lib/catalog.js'
 import { validateRequest } from '../lib/validate.js'
@@ -13,6 +14,7 @@ import {
 } from '../adapters/tencent_hy3d.js'
 import { HistoryStore, extractZip } from '../lib/history.js'
 import { Hy3dService } from '../lib/service.js'
+import { openWithSystem, resolveEditor } from '../index.js'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const PLUGIN_ROOT = path.resolve(HERE, '..')
@@ -886,4 +888,59 @@ test('serviço: TokenHub sem API Key no host é recusado sem chamadas de rede', 
     assert.equal(called, false)
     assert.equal(service.listHistory().length, 0)
   } finally { service.dispose() }
+})
+
+test('abrir configuração: escolhe um editor instalado e reporta falhas em vez de as engolir', async () => {
+  // Windows sem associação .yml: prefere um editor conhecido a explorer.exe
+  const windowsEditor = resolveEditor({
+    platform: 'win32',
+    env: { SystemRoot: 'C:\\Windows' },
+    exists: (candidate) => candidate === 'C:\\Program Files\\Notepad++\\notepad++.exe' || candidate.endsWith('notepad.exe'),
+  })
+  assert.equal(windowsEditor.name, 'Notepad++')
+  assert.equal(windowsEditor.source, 'installed')
+
+  const windowsFallback = resolveEditor({
+    platform: 'win32',
+    env: { SystemRoot: 'C:\\Windows' },
+    exists: (candidate) => candidate.endsWith('notepad.exe'),
+  })
+  assert.equal(windowsFallback.name, 'Notepad')
+
+  const configured = resolveEditor({ platform: 'linux', env: { HY3D_EDITOR: '/usr/bin/gedit' }, exists: () => false })
+  assert.equal(configured.command, '/usr/bin/gedit')
+  assert.equal(configured.source, 'HY3D_EDITOR')
+
+  const linuxDefault = resolveEditor({ platform: 'linux', env: {}, exists: () => false })
+  assert.equal(linuxDefault.command, 'xdg-open')
+
+  // spawn que falha (ENOENT) tem de rejeitar com a causa, não resolver em silêncio
+  const fakeSpawnFail = () => {
+    const child = new EventEmitter()
+    child.unref = () => {}
+    setImmediate(() => child.emit('error', Object.assign(new Error('not found'), { code: 'ENOENT' })))
+    return child
+  }
+  await assert.rejects(
+    openWithSystem('C:\\tmp\\cordis.patch.yml', {
+      platform: 'linux', env: {}, spawnImpl: fakeSpawnFail, exists: () => false, settleMs: 200,
+    }),
+    /não arrancou \(ENOENT\)/,
+  )
+
+  // spawn que arranca devolve o nome do editor usado
+  const fakeSpawnOk = (command, args) => {
+    const child = new EventEmitter()
+    child.unref = () => {}
+    fakeSpawnOk.calls.push({ command, args })
+    setImmediate(() => child.emit('spawn'))
+    return child
+  }
+  fakeSpawnOk.calls = []
+  const result = await openWithSystem('/tmp/cordis.patch.yml', {
+    platform: 'linux', env: { HY3D_EDITOR: '/usr/bin/gedit' }, spawnImpl: fakeSpawnOk, exists: () => false, settleMs: 200,
+  })
+  assert.equal(result.editor, 'gedit')
+  assert.equal(fakeSpawnOk.calls.length, 1)
+  assert.deepEqual(fakeSpawnOk.calls[0].args, ['/tmp/cordis.patch.yml'])
 })

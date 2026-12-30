@@ -298,6 +298,25 @@ test('HTTP do plugin: /open-config abre o cordis.patch.yml do perfil e falha com
     assert.equal(response.json.ok, true)
     assert.deepEqual(opened, [configFile])
     assert.equal(response.json.path, configFile)
+    assert.match(response.json.message, /Aberto em|Ficheiro aberto/)
+
+    // Um editor concreto devolve o nome, para o painel poder confirmar qual abriu.
+    const openedWithEditor = createHost({
+      workspaceDir: profileDir,
+      dataDir: path.join(profileDir, 'data', 'hy3d'),
+      openConfig: async () => ({ ok: true, editor: 'Notepad++', source: 'installed' }),
+    })
+    fs.writeFileSync(configFile, '[]\n', 'utf8')
+    const second = await startHttp(openedWithEditor.routes)
+    try {
+      const withEditor = await jsonRequest(second.base, '/api/hy3d/open-config', { method: 'POST', body: '{}' })
+      assert.equal(withEditor.status, 200)
+      assert.equal(withEditor.json.editor, 'Notepad++')
+      assert.match(withEditor.json.message, /Aberto em Notepad\+\+/)
+    } finally {
+      await new Promise((resolve) => second.server.close(resolve))
+      openedWithEditor.dispose()
+    }
 
     fs.rmSync(configFile)
     const missing = await jsonRequest(base, '/api/hy3d/open-config', { method: 'POST', body: '{}' })
