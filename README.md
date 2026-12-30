@@ -4,7 +4,7 @@ Plugin do DeepSeek Harness (DSH `0.4.0-rc.1`, perfil `dev`/`cad3d`) para gerar m
 
 O painel vive dentro da janela do Harness (aba própria no painel direito + botão «HY 3D» no rodapé da sidebar). Todo o formulário é gerado a partir de [`config/models.json`](config/models.json); não há formulários hardcoded por modelo.
 
-## Estado desta versão (0.2.0)
+## Estado desta versão (0.3.0)
 
 **Todos os 6 modelos da Fase 1 estão funcionais.** Cada um usa o transporte oficial que a Tencent documenta para ele:
 
@@ -29,11 +29,26 @@ Nunca são pedidas, mostradas nem enviadas para a UI. O cliente só recebe boole
 | `TENCENTCLOUD_SECRET_ID` / `TENCENTCLOUD_SECRET_KEY` (aceita também `TENCENT_SECRET_ID`/`TENCENT_SECRET_KEY`) | Hy3D 3.1, Hy3D Express e botão «Saldo real» | `secretId` / `secretKey` |
 | `TENCENT_TOKENHUB_API_KEY` | Hy3D 3.6, 3.6 flash, Polygen Image 3.0 e flash | `tokenhubApiKey` |
 
-1. Defina as variáveis no ambiente do processo do Harness (ou no arranque da aplicação) e recarregue/reinicie o Harness. Pode mudar os nomes lidos com `secretIdEnv`, `secretKeyEnv` e `tokenhubApiKeyEnv` em `cordis.patch.yml`.
+1. Defina as variáveis no ambiente do processo do Harness (ou no arranque da aplicação) e recarregue/reinicie o Harness. Pode mudar os nomes lidos com `secretIdEnv`, `secretKeyEnv` e `tokenhubApiKeyEnv` em `cordis.patch.yml`. Dentro do painel existe o botão **«Abrir ficheiro de configuração»**, que abre o `cordis.patch.yml` do perfil ativo no editor predefinido do sistema (e um botão para copiar o caminho); pode aí colar as credenciais no bloco abaixo. Ficam em texto simples no disco — as variáveis de ambiente são a opção mais segura. Depois de editar, recarregue o plugin.
 2. **Sites:** por omissão usam-se os endpoints do site chinês indicados na documentação (`ai3d.tencentcloudapi.com`, `tokenhub.tencentmaas.com`). Para o site internacional configure `ai3dHost` e/ou `tokenhubHost` (ex.: `tokenhub-intl.tencentmaas.com`) em `cordis.patch.yml` e use credenciais desse site.
 3. Permissões: activar o serviço 混元生3D (política `QcloudAI3DFullAccess` para subcontas, quando aplicável); a API Key TokenHub requer `QcloudTokenhubFullAccess`/acesso aos modelos. A consulta de saldo precisa adicionalmente de permissão de faturação.
 
 O painel mostra no topo dois estados independentes: credenciais CAM (`env:TENCENTCLOUD_SECRET_ID`) e API Key TokenHub (`env:TENCENT_TOKENHUB_API_KEY`). Se faltar a credencial do modelo selecionado, o botão pago fica desativado com indicação da variável em falta.
+
+Exemplo de bloco no `cordis.patch.yml` do perfil (é este ficheiro que o botão «Abrir ficheiro de configuração» abre):
+
+```yaml
+- id: hy3d-panel
+  name: 'dsh-hy3d'
+  config:
+    secretId: "AKID..."        # ou "" para usar a variável de ambiente
+    secretKey: "..."
+    tokenhubApiKey: "sk-..."
+    # tokenhubHost: tokenhub-intl.tencentmaas.com
+    # ai3dHost: <host Cloud API da sua conta internacional>
+```
+
+Use **uma única** entrada `hy3d-panel`: duas entradas com o mesmo `id` entram em conflito (a segunda substitui a primeira).
 
 ## Instalação
 
@@ -45,7 +60,8 @@ O bundle está pronto a instalar em `D:\dsh-3mf-completo\plugins\dsh-hy3d` (ou c
 
 ## Utilização do painel
 
-1. **Modelo:** botões da Fase 1 com intervalo de créditos; secção «Fase 2» desativada. O painel escolhe por omissão o primeiro modelo ativo cuja credencial está configurada.
+1. **Idioma:** seletor no topo com **Automático (sistema)**, **Português**, **English**, **Français**, **Español** e **中文**; a escolha fica guardada no browser (`localStorage: hy3d.language`) e «Automático» segue o idioma do Harness. As mensagens originais da API/host ficam nos detalhes técnicos no idioma em que chegaram.
+2. **Modelo:** botões da Fase 1 com intervalo de créditos; secção «Fase 2» desativada. O painel escolhe por omissão o primeiro modelo ativo cuja credencial está configurada.
 2. **Entrada:** Texto, Imagem ou Multi-vista (conforme o modelo).
    - Upload por drag-and-drop/clique: PNG/JPG/WEBP, ≤ 6 MB no ficheiro original (≈8 MB em Base64), 128–5000 px por lado, validado no browser antes de converter (tamanho/formato) e novamente no host (magic bytes, dimensões do cabeçalho, Base64).
    - **Hy3D 3.6 / 3.6 flash multi-vista** exige URLs públicas para todas as imagens (frontal + vistas adicionais; o painel apresenta um campo de URL por vista); upload é recusado pelo host nessas combinações.
@@ -119,7 +135,7 @@ plugins/dsh-hy3d/
 ├─ src/client.jsx            fonte da UI (JSX; React do Harness + Three.js empacotados)
 ├─ vendor/three/…            Three.js r160 + loaders (MIT) para o bundle
 ├─ tools/build-client.mjs    build do cliente com esbuild (ESBUILD_BIN / tools/esbuild / PATH)
-├─ locale/{en,pt}.json       metadados do Plugin Manager
+├─ locale/{en,pt,fr,es,zh}.json metadados do Plugin Manager
 ├─ docs/{DETAIL,DETAIL.pt,CONTRATOS}.md
 ├─ .github/workflows/test.yml CI (Ubuntu + Windows, Node 22, npm test)
 ├─ test/                     testes Node (host, HTTP, cliente) — sem rede/credenciais
@@ -173,7 +189,7 @@ Não existe rota para ler/gravar credenciais nem para as devolver. O token TC3 �
 
 ```powershell
 # a partir da pasta do plugin
-npm test                             # 25 host + 2 HTTP + 2 cliente = 29 testes (sem rede/credenciais)
+npm test                             # 25 host + 3 HTTP + 2 cliente = 30 testes (sem rede/credenciais)
 npm run build:client                 # reconstruir client.js após editar src/client.jsx
 ```
 

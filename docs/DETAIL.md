@@ -14,6 +14,8 @@ The panel reports CAM credentials and the TokenHub API key separately. For the i
 ## What the panel does
 
 - **Harness panel:** “HY 3D” button in the sidebar footer and its own right-sidebar tab; the form is built from `config/models.json`.
+- **Languages:** header selector with Automatic (system), Português, English, Français, Español and 中文; the choice is stored in the browser.
+- **Credentials made easy:** an “Open configuration file” button that opens the profile `cordis.patch.yml` in the default editor, plus “Copy path”. Keys are still read on the host only.
 - **Inputs:** text, single image and multi-view where supported; drag-and-drop and click-to-upload (PNG/JPG/WEBP, ≤ 6 MB original file, 128–5000 px per side, validated in the browser and again on the host). TokenHub 3.6/3.6 flash multi-view and Polygen use public URL fields.
 - **Modes and options:** Normal, Geometry (white geometry; texture/PBR disabled), Sketch (3.1; image + optional prompt), LowPoly (3.1; `PolygonType`, `FaceCount` omitted). Only controls supported by the model/mode/input are shown.
 - **Costs:** live local estimate (credits; visible breakdown; clearly labelled as not an official quote). Paid generation needs an explicit second confirmation click; the host rejects requests without `confirm: true`.

@@ -119,6 +119,8 @@ const DICT = {
     param_style: 'Estilo da textura',
     param_result_format: 'Formato de saída',
     param_polygon_type: 'Tipo de polígono',
+    param_num_of_faces: 'Número de faces alvo',
+    param_render_preview: 'Gerar pré-visualização',
     estimateTitle: 'Custo estimado',
     estimateCredits: '{n} créditos',
     estimateRange: 'intervalo {min}–{max}',
@@ -196,6 +198,28 @@ const DICT = {
     kind_text: 'texto',
     kind_single_image: 'imagem',
     kind_multi_view: 'multi-vista',
+    language: 'Idioma',
+    languageAuto: 'Automático (sistema)',
+    openConfig: 'Abrir ficheiro de configuração',
+    openConfigHint: 'Abre o cordis.patch.yml do perfil para colar as credenciais e, se for o caso, o host internacional.',
+    openConfigDone: 'Ficheiro aberto no editor predefinido.',
+    copyPath: 'Copiar caminho',
+    copied: 'Caminho copiado',
+    configPath: 'Caminho: {path}',
+    errDetails: 'Detalhes técnicos',
+    errConfirmationRequired: 'A submissão paga exige confirmação explícita de que vai consumir saldo.',
+    errCredentialsMissing: 'Faltam as credenciais Tencent (SecretId/SecretKey) no host.',
+    errTokenHubKeyMissing: 'Falta a API Key do TokenHub no host (TENCENT_TOKENHUB_API_KEY).',
+    errContractNotConfirmed: 'Este modelo ainda não tem contrato confirmado no catálogo.',
+    errValidationFailed: 'O pedido não passou a validação; corrija os campos assinalados.',
+    errPollingTimeout: 'O tempo máximo de acompanhamento terminou; a tarefa pode continuar na Tencent.',
+    errNetwork: 'Falha de rede temporária a contactar a Tencent.',
+    errJobNotFound: 'Este trabalho já não está acessível no host (consulte o histórico).',
+    errNoResultFile: 'A tarefa terminou sem nenhum ficheiro 3D descarregado.',
+    errMissingJobId: 'A Tencent não devolveu o identificador da tarefa.',
+    errOpenConfig: 'Não foi possível abrir o ficheiro de configuração no editor predefinido.',
+    errConfigMissing: 'O ficheiro de configuração do perfil não foi encontrado.',
+    errJobFailed: 'A tarefa falhou na Tencent.',
     stage2Unavailable: 'Preparado para a Fase 2 — desativado até existir adaptador e visualizador.',
   },
   en: {
@@ -285,6 +309,8 @@ const DICT = {
     param_style: 'Texture style',
     param_result_format: 'Output format',
     param_polygon_type: 'Polygon type',
+    param_num_of_faces: 'Target face count',
+    param_render_preview: 'Render preview',
     estimateTitle: 'Estimated cost',
     estimateCredits: '{n} credits',
     estimateRange: 'range {min}–{max}',
@@ -362,18 +388,642 @@ const DICT = {
     kind_text: 'text',
     kind_single_image: 'image',
     kind_multi_view: 'multi-view',
+    language: 'Language',
+    languageAuto: 'Automatic (system)',
+    openConfig: 'Open configuration file',
+    openConfigHint: 'Opens the profile cordis.patch.yml so you can paste the credentials and, if needed, the international host.',
+    openConfigDone: 'File opened in the default editor.',
+    copyPath: 'Copy path',
+    copied: 'Path copied',
+    configPath: 'Path: {path}',
+    errDetails: 'Technical details',
+    errConfirmationRequired: 'Paid submission requires explicit confirmation that credits will be spent.',
+    errCredentialsMissing: 'Tencent credentials (SecretId/SecretKey) are missing on the host.',
+    errTokenHubKeyMissing: 'The TokenHub API key is missing on the host (TENCENT_TOKENHUB_API_KEY).',
+    errContractNotConfirmed: 'This model has no confirmed contract in the catalog yet.',
+    errValidationFailed: 'The request failed validation; fix the highlighted fields.',
+    errPollingTimeout: 'The maximum tracking time elapsed; the job may still be running at Tencent.',
+    errNetwork: 'Temporary network failure while contacting Tencent.',
+    errJobNotFound: 'This job is no longer available on the host (check the history).',
+    errNoResultFile: 'The job finished without any downloaded 3D file.',
+    errMissingJobId: 'Tencent did not return the job identifier.',
+    errOpenConfig: 'Could not open the configuration file in the default editor.',
+    errConfigMissing: 'The profile configuration file was not found.',
+    errJobFailed: 'The job failed at Tencent.',
     stage2Unavailable: 'Prepared for Phase 2 — disabled until an adapter and viewer exist.',
+  },
+  fr: {
+    sidebarTitle: 'HY 3D',
+    openPanel: 'Ouvrir le panneau Tencent HY 3D',
+    openButton: 'HY 3D',
+    title: 'Tencent HY 3D',
+    subtitle: 'Maillages 3D Tencent · identifiants uniquement sur l’hôte',
+    loading: 'Chargement…',
+    retry: 'Réessayer',
+    loadError: 'Impossible de charger le catalogue de l’hôte : {message}',
+    tabGenerate: 'Générer',
+    tabHistory: 'Historique ({n})',
+    credentialsOk: 'Identifiants Tencent configurés sur l’hôte ({source})',
+    credentialsMissing: 'Identifiants manquants sur l’hôte : {vars}',
+    credentialsHint: 'Définissez TENCENTCLOUD_SECRET_ID et TENCENTCLOUD_SECRET_KEY dans l’environnement du Harness (ou la config sécurisée du plugin) puis rechargez le plugin. Jamais dans ce panneau.',
+    tokenhubOk: 'Clé API TokenHub configurée sur l’hôte ({source})',
+    tokenhubMissing: 'Clé API TokenHub manquante sur l’hôte : {var}',
+    tokenhubHint: 'Les modèles Hy3D 3.6/3.6 flash et Polygen utilisent TokenHub (clé Bearer). Définissez TENCENT_TOKENHUB_API_KEY dans l’environnement du Harness (ou tokenhubApiKey dans la config du plugin) puis rechargez. La clé reste sur l’hôte.',
+    balanceButton: 'Solde réel',
+    balanceBusy: 'Vérification…',
+    balanceTitle: 'Solde réel (billing.intl.tencentcloudapi.com)',
+    balanceAmount: 'Solde disponible : {amount}',
+    balanceError: 'Impossible d’obtenir le solde : {message}',
+    balanceNote: 'Valeurs en 1/100 de la devise du compte (USD). Nécessite l’autorisation de facturation sur la clé.',
+    modelsTitle: 'Modèle Tencent',
+    stage1: 'Phase 1 — maillage 3D',
+    stage2: 'Phase 2 — préparés (désactivés)',
+    badgePendingContract: 'contrat API en attente',
+    badgePrepared: 'en préparation',
+    creditsFixed: '{n} crédits',
+    creditsRange: '{min}–{max} crédits',
+    usdRate: '{rate} USD / 1 M jetons',
+    modelUnconfirmed: 'Le contrat Tencent de ce modèle n’est pas encore confirmé dans le catalogue. Utilisez le dry-run ; la génération payante est bloquée.',
+    contractRefTitle: 'Référence du contrat',
+    inputTitle: 'Entrée',
+    inputText: 'Texte',
+    inputSingle: 'Image',
+    inputMulti: 'Multi-vues',
+    modeTitle: 'Mode de génération',
+    mode_Normal: 'Normal',
+    mode_Geometry: 'Géométrie (blanc)',
+    mode_Sketch: 'Croquis',
+    mode_LowPoly: 'LowPoly',
+    geometryNote: 'Mode Geometry : les options de texture et PBR sont désactivées (géométrie blanche).',
+    sketchNote: 'Mode Sketch : chargez un croquis ou un trait et, si vous voulez, ajoutez un prompt.',
+    promptLabel: 'Prompt',
+    promptOptional: 'Prompt (facultatif en mode Sketch)',
+    promptPlaceholder: 'Décrivez l’objet 3D à générer…',
+    promptCount: '{n}/{max} caractères',
+    imageSourceFile: 'Fichier',
+    imageSourceUrl: 'URL',
+    dropFront: 'Déposez une image ici ou cliquez pour choisir',
+    dropFormats: 'PNG, JPG ou WEBP · 128–5000 px par côté · max 6 Mo',
+    multiDropHelp: 'Vous pouvez déposer plusieurs images : la première devient la vue frontale et les suivantes complètent les vues manquantes.',
+    replaceImage: 'Remplacer',
+    removeImage: 'Retirer',
+    urlPlaceholder: 'https://exemple.com/image.png',
+    urlHelp: 'URL publique (https). C’est Tencent qui télécharge l’image ; dimensions et taille sont validées de leur côté.',
+    urlInvalid: 'URL invalide : utilisez une adresse http:// ou https:// complète.',
+    urlOnlyNote: 'Ce modèle exige l’image via une URL publique (https). L’envoi/Base64 n’est pas accepté par l’API.',
+    multiViewUrlsNote: 'Pour ce modèle, le multi-vues exige des URL publiques pour toutes les images : la vue frontale et chaque vue supplémentaire.',
+    addViewUrl: 'Ajouter la vue',
+    viewUrlPlaceholder: 'https://exemple.com/vue.png',
+    viewsTitle: 'Vues supplémentaires',
+    viewFront: 'Frontale (principale)',
+    view_back: 'Arrière',
+    view_left: 'Gauche',
+    view_right: 'Droite',
+    view_top: 'Haut',
+    view_bottom: 'Bas',
+    view_left_front: 'Avant-gauche 45°',
+    view_right_front: 'Avant-droite 45°',
+    addView: '+ {label}',
+    removeView: 'Retirer la vue {label}',
+    optionsTitle: 'Options',
+    optionsEmpty: 'Ce modèle n’a pas d’options supplémentaires.',
+    notApplicable: 'non applicable dans ce mode',
+    param_face_count: 'Nombre de faces',
+    param_face_strict_mode: 'Mode strict de faces',
+    param_enable_pbr: 'Matériaux PBR',
+    param_tex_res: 'Résolution des textures',
+    param_tex_fmt: 'Format des textures',
+    param_seam_less: 'Textures sans coutures',
+    param_bake_lighting: 'Cuisson de l’éclairage',
+    param_ao_strength: 'Intensité AO',
+    param_style: 'Style de texture',
+    param_result_format: 'Format de sortie',
+    param_polygon_type: 'Type de polygone',
+    param_num_of_faces: 'Nombre de faces cible',
+    param_render_preview: 'Générer un aperçu',
+    estimateTitle: 'Coût estimé',
+    estimateCredits: '{n} crédits',
+    estimateRange: 'plage {min}–{max}',
+    estimateDisclaimer: 'Estimation locale (config/models.json) ; ce n’est pas un devis officiel de Tencent.',
+    estimateUpdated: 'Tarifs mis à jour le {date}',
+    estimateBreakdown: 'Détail de l’estimation',
+    estimateBase: 'Base ({mode})',
+    btnDryRun: 'Simuler (dry-run)',
+    btnDryRunning: 'Validation…',
+    btnGenerate: 'Générer le modèle…',
+    btnGenerateContract: 'Contrat API en attente — dry-run seulement',
+    btnGenerateCreds: 'Identifiants manquants sur l’hôte',
+    btnGenerateBusy: 'En attente de la tâche en cours…',
+    dryTitle: 'Résultat du dry-run',
+    dryOk: 'Requête valide. Rien n’a été envoyé à Tencent.',
+    dryInvalid: 'La requête contient des erreurs.',
+    dryNoSend: 'Dry-run : aucune requête envoyée à Tencent et aucun crédit consommé.',
+    dryContractPending: 'Contrat API en attente : la charge utile ci-dessous est une proposition et n’a pas été envoyée.',
+    confirmTitle: 'Confirmer l’envoi payant',
+    confirmText: 'Vous allez soumettre {model} pour un coût ESTIMÉ de {estimate}. Cela consomme le solde/crédits de votre compte Tencent.',
+    confirmWarn: 'Le coût réel peut différer de l’estimation. Aucune requête n’a encore été envoyée.',
+    confirmCancel: 'Annuler',
+    confirmSubmit: 'Confirmer et générer (consommer des crédits)',
+    submitting: 'Envoi à Tencent…',
+    jobTitle: 'Tâche en cours',
+    job_model: 'Modèle : {name}',
+    job_id: 'JobId Tencent : {id}',
+    job_elapsed: 'Durée : {time}',
+    job_estimated: 'Estimé : {credits}',
+    job_actual: 'Coût réel : {credits}',
+    job_cancel: 'Arrêter le suivi',
+    job_cancelHint: 'Arrêter ne fait que cesser le suivi ; la tâche peut continuer chez Tencent et consommer des crédits.',
+    job_waiting: 'En attente de l’hôte…',
+    job_pollError: 'Erreur temporaire lors de la mise à jour : {message}',
+    jobLost: 'L’hôte a redémarré ou perdu le suivi de cette tâche. Consultez l’historique ou le JobId dans la console Tencent.',
+    status_submitting: 'Envoi',
+    status_queued: 'En file',
+    status_running: 'En cours',
+    status_downloading: 'Téléchargement',
+    status_completed: 'Terminé',
+    status_failed: 'Échec',
+    status_timeout: 'Délai dépassé',
+    status_canceled: 'Annulé',
+    status_interrupted: 'Interrompu',
+    viewerTitle: 'Visionneuse 3D',
+    viewerLoading: 'Chargement du modèle…',
+    viewerError: 'Impossible d’afficher le modèle : {message}',
+    viewerUnsupported: 'Le format .{ext} n’a pas d’aperçu dans ce panneau ; utilisez « Télécharger ».',
+    viewerReset: 'Réinitialiser la caméra',
+    viewerHint: 'Glisser pour tourner · molette pour zoomer · clic droit pour déplacer',
+    viewerDownload: 'Télécharger',
+    viewerClose: 'Fermer',
+    viewerEmpty: 'Générez un modèle ou ouvrez-en un depuis l’historique pour le voir ici.',
+    webglUnavailable: 'WebGL n’est pas disponible dans cet environnement.',
+    historyTitle: 'Générations enregistrées',
+    historyRefresh: 'Actualiser',
+    historyEmpty: 'Aucune génération enregistrée dans l’espace de travail.',
+    historyLoadError: 'Impossible de charger l’historique : {message}',
+    historyOpen: 'Voir le modèle',
+    historyDuplicate: 'Dupliquer les réglages',
+    restoreImageFailed: 'Impossible de restaurer l’image enregistrée : {message}',
+    historyNoModel: 'aucun fichier final',
+    historyOpenError: 'Cette génération n’a pas de modèle à afficher.',
+    historyEstimated: 'estimé : {credits}',
+    historyActual: 'réel : {credits}',
+    historyInput: 'entrée : {kind}',
+    historyInput_text: 'texte',
+    historyInput_single_image: 'image',
+    historyInput_multi_view: 'multi-vues',
+    historyCrashNote: 'Suivi perdu (le plugin a été rechargé).',
+    duplicateModelMissing: 'Ce modèle n’est plus disponible dans le catalogue.',
+    errorTitle: 'Erreur',
+    imageInvalid: '{message}',
+    totalImageTooBig: 'Le total des images en Base64 dépasse 8 Mo ; réduisez la taille des images.',
+    kind_text: 'texte',
+    kind_single_image: 'image',
+    kind_multi_view: 'multi-vues',
+    language: 'Langue',
+    languageAuto: 'Automatique (système)',
+    openConfig: 'Ouvrir le fichier de configuration',
+    openConfigHint: 'Ouvre le cordis.patch.yml du profil pour coller les identifiants et, si besoin, l’hôte international.',
+    openConfigDone: 'Fichier ouvert dans l’éditeur par défaut.',
+    copyPath: 'Copier le chemin',
+    copied: 'Chemin copié',
+    configPath: 'Chemin : {path}',
+    errDetails: 'Détails techniques',
+    errConfirmationRequired: 'L’envoi payant exige une confirmation explicite de consommation de crédits.',
+    errCredentialsMissing: 'Les identifiants Tencent (SecretId/SecretKey) manquent sur l’hôte.',
+    errTokenHubKeyMissing: 'La clé API TokenHub manque sur l’hôte (TENCENT_TOKENHUB_API_KEY).',
+    errContractNotConfirmed: 'Ce modèle n’a pas encore de contrat confirmé dans le catalogue.',
+    errValidationFailed: 'La requête a échoué à la validation ; corrigez les champs signalés.',
+    errPollingTimeout: 'Le temps de suivi maximum est écoulé ; la tâche peut continuer chez Tencent.',
+    errNetwork: 'Échec réseau temporaire lors du contact avec Tencent.',
+    errJobNotFound: 'Cette tâche n’est plus accessible sur l’hôte (voir l’historique).',
+    errNoResultFile: 'La tâche s’est terminée sans aucun fichier 3D téléchargé.',
+    errMissingJobId: 'Tencent n’a pas renvoyé l’identifiant de la tâche.',
+    errOpenConfig: 'Impossible d’ouvrir le fichier de configuration dans l’éditeur par défaut.',
+    errConfigMissing: 'Le fichier de configuration du profil est introuvable.',
+    errJobFailed: 'La tâche a échoué chez Tencent.',
+    stage2Unavailable: 'Préparé pour la phase 2 — désactivé jusqu’à l’adaptateur et la visionneuse.',
+  },
+  es: {
+    sidebarTitle: 'HY 3D',
+    openPanel: 'Abrir el panel de Tencent HY 3D',
+    openButton: 'HY 3D',
+    title: 'Tencent HY 3D',
+    subtitle: 'Mallas 3D de Tencent · credenciales solo en el host',
+    loading: 'Cargando…',
+    retry: 'Reintentar',
+    loadError: 'No se pudo cargar el catálogo del host: {message}',
+    tabGenerate: 'Generar',
+    tabHistory: 'Historial ({n})',
+    credentialsOk: 'Credenciales Tencent configuradas en el host ({source})',
+    credentialsMissing: 'Faltan credenciales en el host: {vars}',
+    credentialsHint: 'Defina TENCENTCLOUD_SECRET_ID y TENCENTCLOUD_SECRET_KEY en el entorno del Harness (o en la configuración segura del plugin) y recargue el plugin. Nunca en este panel.',
+    tokenhubOk: 'Clave API de TokenHub configurada en el host ({source})',
+    tokenhubMissing: 'Falta la clave API de TokenHub en el host: {var}',
+    tokenhubHint: 'Los modelos Hy3D 3.6/3.6 flash y Polygen usan TokenHub (clave Bearer). Defina TENCENT_TOKENHUB_API_KEY en el entorno del Harness (o tokenhubApiKey en la configuración del plugin) y recargue. La clave queda solo en el host.',
+    balanceButton: 'Saldo real',
+    balanceBusy: 'Consultando…',
+    balanceTitle: 'Saldo real (billing.intl.tencentcloudapi.com)',
+    balanceAmount: 'Saldo disponible: {amount}',
+    balanceError: 'No se pudo obtener el saldo: {message}',
+    balanceNote: 'Valores en 1/100 de la moneda de la cuenta (USD). Requiere permiso de facturación en la clave.',
+    modelsTitle: 'Modelo Tencent',
+    stage1: 'Fase 1 — malla 3D',
+    stage2: 'Fase 2 — preparados (desactivados)',
+    badgePendingContract: 'contrato API pendiente',
+    badgePrepared: 'en preparación',
+    creditsFixed: '{n} créditos',
+    creditsRange: '{min}–{max} créditos',
+    usdRate: '{rate} USD / 1 M tokens',
+    modelUnconfirmed: 'El contrato Tencent de este modelo aún no está confirmado en el catálogo. Use el dry-run; la generación de pago está bloqueada.',
+    contractRefTitle: 'Referencia del contrato',
+    inputTitle: 'Entrada',
+    inputText: 'Texto',
+    inputSingle: 'Imagen',
+    inputMulti: 'Multi-vista',
+    modeTitle: 'Modo de generación',
+    mode_Normal: 'Normal',
+    mode_Geometry: 'Geometría (blanco)',
+    mode_Sketch: 'Boceto',
+    mode_LowPoly: 'LowPoly',
+    geometryNote: 'Modo Geometry: opciones de textura y PBR desactivadas (geometría blanca).',
+    sketchNote: 'Modo Sketch: suba un boceto o línea y, si quiere, añada un prompt.',
+    promptLabel: 'Prompt',
+    promptOptional: 'Prompt (opcional en modo Sketch)',
+    promptPlaceholder: 'Describa el objeto 3D que quiere generar…',
+    promptCount: '{n}/{max} caracteres',
+    imageSourceFile: 'Archivo',
+    imageSourceUrl: 'URL',
+    dropFront: 'Arrastre una imagen aquí o haga clic para elegir',
+    dropFormats: 'PNG, JPG o WEBP · 128–5000 px por lado · máx. 6 MB',
+    multiDropHelp: 'Puede soltar varias imágenes: la primera será la vista frontal y las siguientes completan las vistas que falten.',
+    replaceImage: 'Sustituir',
+    removeImage: 'Quitar',
+    urlPlaceholder: 'https://ejemplo.com/imagen.png',
+    urlHelp: 'URL pública (https). Es Tencent quien descarga la imagen; las dimensiones y el tamaño se validan en su lado.',
+    urlInvalid: 'URL no válida: use una dirección http:// o https:// completa.',
+    urlOnlyNote: 'Este modelo exige la imagen por URL pública (https). La API no acepta subida/Base64.',
+    multiViewUrlsNote: 'Para este modelo, la multi-vista exige URL públicas para todas las imágenes: la vista frontal y cada vista adicional.',
+    addViewUrl: 'Añadir vista',
+    viewUrlPlaceholder: 'https://ejemplo.com/vista.png',
+    viewsTitle: 'Vistas adicionales',
+    viewFront: 'Frontal (principal)',
+    view_back: 'Trasera',
+    view_left: 'Izquierda',
+    view_right: 'Derecha',
+    view_top: 'Superior',
+    view_bottom: 'Inferior',
+    view_left_front: 'Frontal izquierda 45°',
+    view_right_front: 'Frontal derecha 45°',
+    addView: '+ {label}',
+    removeView: 'Quitar vista {label}',
+    optionsTitle: 'Opciones',
+    optionsEmpty: 'Este modelo no tiene opciones adicionales.',
+    notApplicable: 'no aplicable en este modo',
+    param_face_count: 'Número de caras',
+    param_face_strict_mode: 'Modo estricto de caras',
+    param_enable_pbr: 'Materiales PBR',
+    param_tex_res: 'Resolución de texturas',
+    param_tex_fmt: 'Formato de texturas',
+    param_seam_less: 'Texturas sin costuras',
+    param_bake_lighting: 'Horneado de iluminación',
+    param_ao_strength: 'Intensidad AO',
+    param_style: 'Estilo de textura',
+    param_result_format: 'Formato de salida',
+    param_polygon_type: 'Tipo de polígono',
+    param_num_of_faces: 'Número de caras objetivo',
+    param_render_preview: 'Generar vista previa',
+    estimateTitle: 'Coste estimado',
+    estimateCredits: '{n} créditos',
+    estimateRange: 'intervalo {min}–{max}',
+    estimateDisclaimer: 'Estimación local (config/models.json); no es una cotización oficial de Tencent.',
+    estimateUpdated: 'Precios actualizados el {date}',
+    estimateBreakdown: 'Desglose de la estimación',
+    estimateBase: 'Base ({mode})',
+    btnDryRun: 'Simular (dry-run)',
+    btnDryRunning: 'Validando…',
+    btnGenerate: 'Generar modelo…',
+    btnGenerateContract: 'Contrato API pendiente — solo dry-run',
+    btnGenerateCreds: 'Faltan credenciales en el host',
+    btnGenerateBusy: 'Esperando la tarea en curso…',
+    dryTitle: 'Resultado del dry-run',
+    dryOk: 'Solicitud válida. No se envió nada a Tencent.',
+    dryInvalid: 'La solicitud tiene errores.',
+    dryNoSend: 'Dry-run: no se envió ninguna solicitud a Tencent y no se gastaron créditos.',
+    dryContractPending: 'Contrato API pendiente: la carga útil siguiente es una propuesta y no se envió.',
+    confirmTitle: 'Confirmar envío de pago',
+    confirmText: 'Va a enviar {model} con un coste ESTIMADO de {estimate}. Esto consume saldo/créditos de su cuenta Tencent.',
+    confirmWarn: 'El coste real puede diferir de la estimación. Aún no se ha enviado ninguna solicitud.',
+    confirmCancel: 'Cancelar',
+    confirmSubmit: 'Confirmar y generar (gastar créditos)',
+    submitting: 'Enviando a Tencent…',
+    jobTitle: 'Tarea actual',
+    job_model: 'Modelo: {name}',
+    job_id: 'JobId Tencent: {id}',
+    job_elapsed: 'Tiempo: {time}',
+    job_estimated: 'Estimado: {credits}',
+    job_actual: 'Coste real: {credits}',
+    job_cancel: 'Cancelar seguimiento',
+    job_cancelHint: 'Cancelar solo deja de seguir la tarea; puede continuar en Tencent y consumir créditos.',
+    job_waiting: 'Esperando al host…',
+    job_pollError: 'Error temporal al actualizar el estado: {message}',
+    jobLost: 'El host se reinició o perdió el seguimiento de esta tarea. Consulte el historial o el JobId en la consola Tencent.',
+    status_submitting: 'Enviando',
+    status_queued: 'En cola',
+    status_running: 'En ejecución',
+    status_downloading: 'Descargando',
+    status_completed: 'Completado',
+    status_failed: 'Falló',
+    status_timeout: 'Tiempo agotado',
+    status_canceled: 'Cancelado',
+    status_interrupted: 'Interrumpido',
+    viewerTitle: 'Visor 3D',
+    viewerLoading: 'Cargando modelo…',
+    viewerError: 'No se pudo mostrar el modelo: {message}',
+    viewerUnsupported: 'El formato .{ext} no tiene vista previa en este panel; use «Descargar».',
+    viewerReset: 'Restablecer cámara',
+    viewerHint: 'Arrastre para girar · rueda para zoom · botón derecho para desplazar',
+    viewerDownload: 'Descargar',
+    viewerClose: 'Cerrar',
+    viewerEmpty: 'Genere un modelo o abra uno del historial para verlo aquí.',
+    webglUnavailable: 'WebGL no está disponible en este entorno.',
+    historyTitle: 'Generaciones guardadas',
+    historyRefresh: 'Actualizar',
+    historyEmpty: 'Aún no hay generaciones guardadas en el espacio de trabajo.',
+    historyLoadError: 'No se pudo cargar el historial: {message}',
+    historyOpen: 'Ver modelo',
+    historyDuplicate: 'Duplicar ajustes',
+    restoreImageFailed: 'No se pudo restaurar la imagen guardada: {message}',
+    historyNoModel: 'sin archivo final',
+    historyOpenError: 'Esta generación no tiene modelo que visualizar.',
+    historyEstimated: 'estimado: {credits}',
+    historyActual: 'real: {credits}',
+    historyInput: 'entrada: {kind}',
+    historyInput_text: 'texto',
+    historyInput_single_image: 'imagen',
+    historyInput_multi_view: 'multi-vista',
+    historyCrashNote: 'Seguimiento perdido (el plugin se recargó).',
+    duplicateModelMissing: 'Este modelo ya no está disponible en el catálogo.',
+    errorTitle: 'Error',
+    imageInvalid: '{message}',
+    totalImageTooBig: 'El total de imágenes en Base64 supera 8 MB; reduzca el tamaño.',
+    kind_text: 'texto',
+    kind_single_image: 'imagen',
+    kind_multi_view: 'multi-vista',
+    language: 'Idioma',
+    languageAuto: 'Automático (sistema)',
+    openConfig: 'Abrir archivo de configuración',
+    openConfigHint: 'Abre el cordis.patch.yml del perfil para pegar las credenciales y, si hace falta, el host internacional.',
+    openConfigDone: 'Archivo abierto en el editor predeterminado.',
+    copyPath: 'Copiar ruta',
+    copied: 'Ruta copiada',
+    configPath: 'Ruta: {path}',
+    errDetails: 'Detalles técnicos',
+    errConfirmationRequired: 'El envío de pago exige confirmación explícita de que se gastarán créditos.',
+    errCredentialsMissing: 'Faltan las credenciales Tencent (SecretId/SecretKey) en el host.',
+    errTokenHubKeyMissing: 'Falta la clave API de TokenHub en el host (TENCENT_TOKENHUB_API_KEY).',
+    errContractNotConfirmed: 'Este modelo aún no tiene contrato confirmado en el catálogo.',
+    errValidationFailed: 'La solicitud no pasó la validación; corrija los campos señalados.',
+    errPollingTimeout: 'Se agotó el tiempo máximo de seguimiento; la tarea puede continuar en Tencent.',
+    errNetwork: 'Fallo de red temporal al contactar con Tencent.',
+    errJobNotFound: 'Esta tarea ya no está accesible en el host (consulte el historial).',
+    errNoResultFile: 'La tarea terminó sin ningún archivo 3D descargado.',
+    errMissingJobId: 'Tencent no devolvió el identificador de la tarea.',
+    errOpenConfig: 'No se pudo abrir el archivo de configuración en el editor predeterminado.',
+    errConfigMissing: 'No se encontró el archivo de configuración del perfil.',
+    errJobFailed: 'La tarea falló en Tencent.',
+    stage2Unavailable: 'Preparado para la Fase 2 — desactivado hasta tener adaptador y visor.',
+  },
+  zh: {
+    sidebarTitle: 'HY 3D',
+    openPanel: '打开腾讯 HY 3D 面板',
+    openButton: 'HY 3D',
+    title: '腾讯 HY 3D',
+    subtitle: '腾讯 3D 网格 · 凭据仅保存在主机',
+    loading: '加载中…',
+    retry: '重试',
+    loadError: '无法加载主机的目录：{message}',
+    tabGenerate: '生成',
+    tabHistory: '历史记录（{n}）',
+    credentialsOk: '主机已配置腾讯凭据（{source}）',
+    credentialsMissing: '主机缺少凭据：{vars}',
+    credentialsHint: '请在 Harness 环境中设置 TENCENTCLOUD_SECRET_ID 和 TENCENTCLOUD_SECRET_KEY（或使用插件的安全配置），然后重新加载插件。不要在此面板中填写。',
+    tokenhubOk: '主机已配置 TokenHub API Key（{source}）',
+    tokenhubMissing: '主机缺少 TokenHub API Key：{var}',
+    tokenhubHint: 'Hy3D 3.6/3.6 flash 与 Polygen 模型使用 TokenHub（Bearer API Key）。请在 Harness 环境中设置 TENCENT_TOKENHUB_API_KEY（或插件配置 tokenhubApiKey）后重新加载。密钥只保存在主机。',
+    balanceButton: '实际余额',
+    balanceBusy: '查询中…',
+    balanceTitle: '实际余额（billing.intl.tencentcloudapi.com）',
+    balanceAmount: '可用余额：{amount}',
+    balanceError: '无法获取余额：{message}',
+    balanceNote: '数值为账户货币的 1/100（USD）。需要密钥具备账单权限。',
+    modelsTitle: '腾讯模型',
+    stage1: '阶段 1 — 3D 网格',
+    stage2: '阶段 2 — 已准备（已禁用）',
+    badgePendingContract: 'API 合同待确认',
+    badgePrepared: '准备中',
+    creditsFixed: '{n} 积分',
+    creditsRange: '{min}–{max} 积分',
+    usdRate: '{rate} 美元 / 百万 token',
+    modelUnconfirmed: '该模型在目录中尚未确认 Tencent 合同。可使用 dry-run 校验；付费生成已阻止。',
+    contractRefTitle: '合同参考',
+    inputTitle: '输入',
+    inputText: '文本',
+    inputSingle: '图片',
+    inputMulti: '多视图',
+    modeTitle: '生成模式',
+    mode_Normal: 'Normal',
+    mode_Geometry: '几何（白模）',
+    mode_Sketch: '草图',
+    mode_LowPoly: 'LowPoly',
+    geometryNote: 'Geometry 模式：纹理与 PBR 选项已禁用（白模）。',
+    sketchNote: 'Sketch 模式：上传草图/线稿，可选填写提示词。',
+    promptLabel: '提示词',
+    promptOptional: '提示词（Sketch 模式可选）',
+    promptPlaceholder: '描述要生成的 3D 对象…',
+    promptCount: '{n}/{max} 个字符',
+    imageSourceFile: '文件',
+    imageSourceUrl: 'URL',
+    dropFront: '拖入图片或点击选择',
+    dropFormats: 'PNG、JPG 或 WEBP · 每边 128–5000 px · 最大 6 MB',
+    multiDropHelp: '可一次拖入多张：第一张作为正视图，其余补足缺失视图。',
+    replaceImage: '替换',
+    removeImage: '移除',
+    urlPlaceholder: 'https://example.com/image.png',
+    urlHelp: '公开 URL（https）。由腾讯下载图片；尺寸和大小由其校验。',
+    urlInvalid: 'URL 无效：请使用完整的 http:// 或 https:// 地址。',
+    urlOnlyNote: '该模型要求使用公开 URL（https）；API 不接受上传/Base64。',
+    multiViewUrlsNote: '该模型的多视图要求所有图片（正视图与每个附加视图）都使用公开 URL。',
+    addViewUrl: '添加视图',
+    viewUrlPlaceholder: 'https://example.com/view.png',
+    viewsTitle: '附加视图',
+    viewFront: '正视（主图）',
+    view_back: '后视',
+    view_left: '左视',
+    view_right: '右视',
+    view_top: '俯视',
+    view_bottom: '仰视',
+    view_left_front: '左前 45°',
+    view_right_front: '右前 45°',
+    addView: '+ {label}',
+    removeView: '移除视图 {label}',
+    optionsTitle: '选项',
+    optionsEmpty: '该模型没有额外选项。',
+    notApplicable: '当前模式不适用',
+    param_face_count: '面数',
+    param_face_strict_mode: '强制面数模式',
+    param_enable_pbr: 'PBR 材质',
+    param_tex_res: '纹理分辨率',
+    param_tex_fmt: '纹理格式',
+    param_seam_less: '无缝纹理',
+    param_bake_lighting: '烘焙光照',
+    param_ao_strength: 'AO 强度',
+    param_style: '纹理风格',
+    param_result_format: '输出格式',
+    param_polygon_type: '多边形类型',
+    param_num_of_faces: '目标面数',
+    param_render_preview: '生成预览图',
+    estimateTitle: '预估成本',
+    estimateCredits: '{n} 积分',
+    estimateRange: '范围 {min}–{max}',
+    estimateDisclaimer: '本地估算（config/models.json）；并非腾讯官方报价。',
+    estimateUpdated: '价格更新于 {date}',
+    estimateBreakdown: '估算明细',
+    estimateBase: '基础（{mode}）',
+    btnDryRun: '模拟（dry-run）',
+    btnDryRunning: '校验中…',
+    btnGenerate: '生成模型…',
+    btnGenerateContract: 'API 合同待确认 — 仅 dry-run',
+    btnGenerateCreds: '主机缺少凭据',
+    btnGenerateBusy: '等待当前任务…',
+    dryTitle: 'Dry-run 结果',
+    dryOk: '请求有效。未向腾讯发送任何内容。',
+    dryInvalid: '请求存在错误。',
+    dryNoSend: 'Dry-run：未向腾讯发送请求，也未消耗积分。',
+    dryContractPending: 'API 合同待确认：下面的请求体只是提案，并未发送。',
+    confirmTitle: '确认付费提交',
+    confirmText: '将提交 {model}，预估成本为 {estimate}。这会消耗您腾讯账户的余额/积分。',
+    confirmWarn: '实际成本可能与估算不同。目前尚未发送任何请求。',
+    confirmCancel: '取消',
+    confirmSubmit: '确认并生成（消耗积分）',
+    submitting: '正在提交到腾讯…',
+    jobTitle: '当前任务',
+    job_model: '模型：{name}',
+    job_id: '腾讯 JobId：{id}',
+    job_elapsed: '耗时：{time}',
+    job_estimated: '预估：{credits}',
+    job_actual: '实际成本：{credits}',
+    job_cancel: '停止跟踪',
+    job_cancelHint: '停止只停止本地跟踪；任务可能仍在腾讯继续并消耗积分。',
+    job_waiting: '等待主机…',
+    job_pollError: '刷新状态时出现临时错误：{message}',
+    jobLost: '主机已重启或丢失该任务的跟踪。请查看历史记录或腾讯控制台中的 JobId。',
+    status_submitting: '提交中',
+    status_queued: '排队中',
+    status_running: '执行中',
+    status_downloading: '下载中',
+    status_completed: '已完成',
+    status_failed: '失败',
+    status_timeout: '超时',
+    status_canceled: '已取消',
+    status_interrupted: '已中断',
+    viewerTitle: '3D 查看器',
+    viewerLoading: '正在加载模型…',
+    viewerError: '无法显示模型：{message}',
+    viewerUnsupported: '本面板不支持 .{ext} 格式预览；请使用「下载」。',
+    viewerReset: '重置相机',
+    viewerHint: '拖动旋转 · 滚轮缩放 · 右键平移',
+    viewerDownload: '下载',
+    viewerClose: '关闭',
+    viewerEmpty: '生成模型或从历史记录打开一个以在此查看。',
+    webglUnavailable: '当前环境不支持 WebGL。',
+    historyTitle: '已保存的生成',
+    historyRefresh: '刷新',
+    historyEmpty: '工作区中还没有保存的生成。',
+    historyLoadError: '无法加载历史记录：{message}',
+    historyOpen: '查看模型',
+    historyDuplicate: '复制设置',
+    restoreImageFailed: '无法恢复保存的图片：{message}',
+    historyNoModel: '没有最终文件',
+    historyOpenError: '该生成没有可查看的模型。',
+    historyEstimated: '预估：{credits}',
+    historyActual: '实际：{credits}',
+    historyInput: '输入：{kind}',
+    historyInput_text: '文本',
+    historyInput_single_image: '图片',
+    historyInput_multi_view: '多视图',
+    historyCrashNote: '跟踪丢失（插件已重新加载）。',
+    duplicateModelMissing: '该模型已不在目录中。',
+    errorTitle: '错误',
+    imageInvalid: '{message}',
+    totalImageTooBig: 'Base64 图片总量超过 8 MB；请减小图片体积。',
+    kind_text: '文本',
+    kind_single_image: '图片',
+    kind_multi_view: '多视图',
+    language: '语言',
+    languageAuto: '自动（系统）',
+    openConfig: '打开配置文件',
+    openConfigHint: '打开配置文件的 cordis.patch.yml，以便粘贴凭据，必要时也可填写国际站点主机。',
+    openConfigDone: '已在默认编辑器中打开文件。',
+    copyPath: '复制路径',
+    copied: '路径已复制',
+    configPath: '路径：{path}',
+    errDetails: '技术细节',
+    errConfirmationRequired: '付费提交需要明确确认将消耗积分。',
+    errCredentialsMissing: '主机缺少腾讯凭据（SecretId/SecretKey）。',
+    errTokenHubKeyMissing: '主机缺少 TokenHub API Key（TENCENT_TOKENHUB_API_KEY）。',
+    errContractNotConfirmed: '该模型在目录中尚未确认合同。',
+    errValidationFailed: '请求未通过校验；请修正标出的字段。',
+    errPollingTimeout: '跟踪时间已达上限；任务可能仍在腾讯运行。',
+    errNetwork: '联系腾讯时出现临时网络故障。',
+    errJobNotFound: '主机上已无法访问该任务（请查看历史记录）。',
+    errNoResultFile: '任务结束但未下载到任何 3D 文件。',
+    errMissingJobId: '腾讯未返回任务标识。',
+    errOpenConfig: '无法在默认编辑器中打开配置文件。',
+    errConfigMissing: '未找到配置文件的路径。',
+    errJobFailed: '任务在腾讯侧失败。',
+    stage2Unavailable: '阶段 2 准备中 — 在适配器和查看器完成前保持禁用。',
   },
 }
 
+const LANG_STORAGE_KEY = 'hy3d.language'
+const LANGUAGE_OPTIONS = ['pt', 'en', 'fr', 'es', 'zh']
+
+function normalizeLocale(value) {
+  const normalized = String(value ?? '').toLowerCase()
+  if (normalized.startsWith('pt')) return 'pt'
+  if (normalized.startsWith('fr')) return 'fr'
+  if (normalized.startsWith('es')) return 'es'
+  if (normalized.startsWith('zh')) return 'zh'
+  return 'en'
+}
+
 const langStore = {
-  active: 'pt',
+  preference: 'auto',
+  systemLocale: 'en',
   listeners: new Set(),
-  set(next) {
-    const normalized = typeof next === 'string' && next.toLowerCase().startsWith('pt') ? 'pt' : 'en'
-    if (normalized === this.active) return
-    this.active = normalized
+  notify() {
     for (const listener of this.listeners) { try { listener() } catch { /* ignorar */ } }
+  },
+  get active() {
+    return this.preference === 'auto' ? this.systemLocale : this.preference
+  },
+  setSystemLocale(next) {
+    const locale = normalizeLocale(next)
+    if (locale === this.systemLocale) return
+    this.systemLocale = locale
+    this.notify()
+  },
+  setPreference(next) {
+    const preference = next === 'auto' ? 'auto' : normalizeLocale(next)
+    if (preference === this.preference) return
+    this.preference = preference
+    try { localStorage.setItem(LANG_STORAGE_KEY, preference) } catch { /* ignorar */ }
+    this.notify()
+  },
+  restore() {
+    try {
+      const stored = localStorage.getItem(LANG_STORAGE_KEY)
+      if (stored) this.preference = stored === 'auto' ? 'auto' : normalizeLocale(stored)
+    } catch { /* ignorar */ }
   },
   subscribe(listener) {
     this.listeners.add(listener)
@@ -396,6 +1046,37 @@ function useT() {
   const [, setVersion] = useState(0)
   useEffect(() => langStore.subscribe(() => setVersion((value) => value + 1)), [])
   return useCallback((key, params) => translate(langStore.active, key, params), [langStore.active])
+}
+
+function useLanguage() {
+  const [, setVersion] = useState(0)
+  useEffect(() => langStore.subscribe(() => setVersion((value) => value + 1)), [])
+  return {
+    preference: langStore.preference,
+    active: langStore.active,
+    setPreference: (next) => langStore.setPreference(next),
+  }
+}
+
+const ERROR_KEYS = {
+  ConfirmationRequired: 'errConfirmationRequired',
+  CredentialsMissing: 'errCredentialsMissing',
+  TokenHubKeyMissing: 'errTokenHubKeyMissing',
+  ContractNotConfirmed: 'errContractNotConfirmed',
+  ValidationFailed: 'errValidationFailed',
+  PollingTimeout: 'errPollingTimeout',
+  PollingNetworkError: 'errNetwork',
+  NetworkError: 'errNetwork',
+  NetworkTimeout: 'errNetwork',
+  JobNotFound: 'errJobNotFound',
+  NoResultFile: 'errNoResultFile',
+  MissingJobId: 'errMissingJobId',
+  OpenFailed: 'errOpenConfig',
+  ConfigFileMissing: 'errConfigMissing',
+  ProfileUnknown: 'errConfigMissing',
+  SubmitFailed: 'errJobFailed',
+  JobFailed: 'errJobFailed',
+  UnknownStatus: 'errJobFailed',
 }
 
 /* ----------------------------- HTTP / format helpers ----------------------------- */
@@ -806,6 +1487,7 @@ function ViewerCard({ model, t, onClose }) {
 
 function App() {
   const t = useT()
+  const { preference, setPreference } = useLanguage()
   const [loadState, setLoadState] = useState('loading')
   const [loadError, setLoadError] = useState(null)
   const [reloadKey, setReloadKey] = useState(0)
@@ -835,6 +1517,9 @@ function App() {
   const [viewerModel, setViewerModel] = useState(null)
   const [balance, setBalance] = useState(null)
   const [balanceBusy, setBalanceBusy] = useState(false)
+  const [openConfigBusy, setOpenConfigBusy] = useState(false)
+  const [openConfigNotice, setOpenConfigNotice] = useState(null)
+  const [copied, setCopied] = useState(false)
   const frontInputRef = useRef(null)
   const viewInputRef = useRef(null)
   const viewTargetRef = useRef(null)
@@ -843,6 +1528,7 @@ function App() {
   const restoreAttemptedRef = useRef('')
 
   const model = useMemo(() => catalog?.models.find((item) => item.id === modelId) ?? null, [catalog, modelId])
+  const configPath = server?.configFile ?? null
   const activeModels = useMemo(() => catalog?.models.filter((item) => item.state === 'active') ?? [], [catalog])
   const preparedModels = useMemo(() => catalog?.models.filter((item) => item.state === 'prepared') ?? [], [catalog])
   const estimate = useMemo(() => (model ? estimateCost(model, { inputKind: kind, mode, options }) : null), [model, kind, mode, options])
@@ -1277,6 +1963,36 @@ function App() {
     }
   }
 
+  const openConfigFile = async () => {
+    setOpenConfigBusy(true)
+    setError(null)
+    setOpenConfigNotice(null)
+    try {
+      const data = await apiJson('/open-config', { method: 'POST', body: '{}' })
+      setOpenConfigNotice(data?.message ?? t('openConfigDone'))
+    } catch (openFailure) {
+      const path = openFailure.details?.path
+      setError({
+        message: path ? `${openFailure.message} — ${t('configPath', { path })}` : openFailure.message,
+        code: openFailure.code,
+        details: openFailure.details,
+      })
+    } finally {
+      setOpenConfigBusy(false)
+    }
+  }
+
+  const copyConfigPath = async () => {
+    if (!configPath) return
+    try {
+      await navigator.clipboard.writeText(configPath)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      setError({ message: configPath })
+    }
+  }
+
   const openHistoryEntry = (entry) => {
     if (!entry?.modelUrl) { setError({ message: t('historyOpenError') }); return }
     setViewerModel({ url: entry.modelUrl, name: entry.mainFile, title: entry.modelName, entry })
@@ -1433,9 +2149,27 @@ function App() {
           <div className="hy3d-title">{t('title')}</div>
           <div className="hy3d-sub">{t('subtitle')}</div>
         </div>
-        <button type="button" className="hy3d-btn hy3d-btnSmall hy3d-btnGhost" onClick={checkBalance} disabled={balanceBusy || !camOk || loadState !== 'ready'}>
-          {balanceBusy ? t('balanceBusy') : t('balanceButton')}
-        </button>
+        <div className="hy3d-headActions">
+          <label className="hy3d-lang">
+            <span className="hy3d-hint">{t('language')}</span>
+            <select
+              className="hy3d-select hy3d-selectSmall"
+              value={preference}
+              onChange={(event) => setPreference(event.target.value)}
+              aria-label={t('language')}
+            >
+              <option value="auto">{t('languageAuto')}</option>
+              <option value="pt">Português</option>
+              <option value="en">English</option>
+              <option value="fr">Français</option>
+              <option value="es">Español</option>
+              <option value="zh">中文</option>
+            </select>
+          </label>
+          <button type="button" className="hy3d-btn hy3d-btnSmall hy3d-btnGhost" onClick={checkBalance} disabled={balanceBusy || !camOk || loadState !== 'ready'}>
+            {balanceBusy ? t('balanceBusy') : t('balanceButton')}
+          </button>
+        </div>
       </div>
 
       {balance ? (
@@ -1477,6 +2211,19 @@ function App() {
               <div className="hy3d-hint">{t('tokenhubHint')}</div>
             </div>
           )}
+          <div className="hy3d-configRow">
+            <button type="button" className="hy3d-btn hy3d-btnSmall" onClick={openConfigFile} disabled={openConfigBusy}>
+              {openConfigBusy ? t('loading') : t('openConfig')}
+            </button>
+            {configPath ? (
+              <button type="button" className="hy3d-btn hy3d-btnSmall hy3d-btnGhost" onClick={copyConfigPath}>
+                {copied ? t('copied') : t('copyPath')}
+              </button>
+            ) : null}
+            <span className="hy3d-hint">{t('openConfigHint')}</span>
+          </div>
+          {openConfigNotice ? <div className="hy3d-alert ok">{openConfigNotice}</div> : null}
+          {configPath ? <div className="hy3d-hint" style={{ overflowWrap: 'anywhere' }}>{t('configPath', { path: configPath })}</div> : null}
 
           <div className="hy3d-tabs" role="group" aria-label={t('title')}>
             <button type="button" aria-pressed={tab === 'generate'} className={`hy3d-tab${tab === 'generate' ? ' active' : ''}`} onClick={() => setTab('generate')}>{t('tabGenerate')}</button>
@@ -1758,7 +2505,11 @@ function App() {
                     {error ? (
                       <div className="hy3d-alert error" role="alert">
                         <div className="hy3d-label">{t('errorTitle')}{error.code ? ` [${error.code}]` : ''}</div>
-                        <div>{error.message}</div>
+                        {error.code && ERROR_KEYS[error.code] ? <div>{t(ERROR_KEYS[error.code])}</div> : null}
+                        <details>
+                          <summary className="hy3d-hint">{t('errDetails')}</summary>
+                          <div style={{ marginTop: 4 }}>{error.message}</div>
+                        </details>
                         {error.details?.errors ? (
                           <ul className="hy3d-errors">
                             {error.details.errors.map((item, index) => <li key={index}>{item.message ?? String(item)}</li>)}
@@ -1870,6 +2621,11 @@ function App() {
 const CSS = `
 .hy3d-panel{display:flex;flex-direction:column;gap:10px;padding:12px;min-width:0;color:var(--dsw-alias-label-primary,#1f2328);font-size:13px;line-height:1.45;font-family:inherit}
 .hy3d-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hy3d-headActions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.hy3d-lang{display:flex;align-items:center;gap:6px}
+.hy3d-lang .hy3d-hint{white-space:nowrap}
+.hy3d-selectSmall{width:auto;max-width:150px;font-size:12px;padding:4px 6px}
+.hy3d-configRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px dashed var(--dsw-alias-border-l1,#d0d5dd);border-radius:8px;padding:7px 9px;background:var(--dsw-alias-bg-layer-3,#fff)}
 .hy3d-title{font-size:15px;font-weight:650}
 .hy3d-sub{font-size:12px;color:var(--dsw-alias-label-tertiary,#8b93a1);line-height:1.45;margin-top:2px}
 .hy3d-card{border:1px solid var(--dsw-alias-border-l2,#e5e7eb);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px;background:var(--dsw-alias-bg-layer-2,#f7f8fa);min-width:0}
@@ -1993,20 +2749,23 @@ export default {
         ctx.effect(() => () => { style.remove() }, 'hy3d: styles')
       }
       const locale = typeof ctx.get === 'function' ? ctx.get('locale') : undefined
+      langStore.restore()
       if (locale !== undefined) {
         if (typeof locale.register === 'function') {
-          ctx.effect(() => locale.register(NS, { en: DICT.en, pt: DICT.pt }), 'hy3d: dictionaries')
+          ctx.effect(() => locale.register(NS, {
+            en: DICT.en, pt: DICT.pt, fr: DICT.fr, es: DICT.es, zh: DICT.zh,
+          }), 'hy3d: dictionaries')
         }
         try {
           const snapshot = typeof locale.getLocale === 'function' ? locale.getLocale() : locale.getSnapshot?.()
-          if (snapshot && typeof snapshot.active === 'string') langStore.set(snapshot.active)
+          if (snapshot && typeof snapshot.active === 'string') langStore.setSystemLocale(snapshot.active)
         } catch { /* ignorar */ }
         if (typeof locale.subscribe === 'function') {
           ctx.effect(() => {
             const unsubscribe = locale.subscribe(() => {
               try {
                 const snapshot = typeof locale.getLocale === 'function' ? locale.getLocale() : locale.getSnapshot?.()
-                if (snapshot && typeof snapshot.active === 'string') langStore.set(snapshot.active)
+                if (snapshot && typeof snapshot.active === 'string') langStore.setSystemLocale(snapshot.active)
               } catch { /* ignorar */ }
             })
             return unsubscribe

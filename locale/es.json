@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Tencent HY 3D",
+    "description": "Genere mallas 3D con sus propias credenciales de Tencent Cloud HY 3D, guardadas en el host. Catálogo dinámico, dry-run, confirmación de pago explícita, historial local y visor 3D integrado.",
+    "detail": "docs/DETAIL.md"
+  }
+}

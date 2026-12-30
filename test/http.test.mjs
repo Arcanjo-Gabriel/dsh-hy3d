@@ -21,7 +21,7 @@ function makeTempDir(label) {
   return dir
 }
 
-function createHost({ workspaceDir, dataDir }) {
+function createHost({ workspaceDir, dataDir, openConfig }) {
   const routes = []
   const disposers = []
   const webServer = {
@@ -47,6 +47,7 @@ function createHost({ workspaceDir, dataDir }) {
     pollIntervalMs: 20,
     pollTimeoutMs: 2000,
     requestTimeoutMs: 1000,
+    ...(typeof openConfig === 'function' ? { openConfig } : {}),
   })
   return {
     routes,
@@ -272,5 +273,44 @@ test('HTTP do plugin: sem credenciais configuradas o estado indica o que falta e
     if (previousAltKey !== undefined) process.env.TENCENT_SECRET_KEY = previousAltKey
     if (previousTokenhub === undefined) delete process.env.TENCENT_TOKENHUB_API_KEY
     else process.env.TENCENT_TOKENHUB_API_KEY = previousTokenhub
+  }
+})
+
+test('HTTP do plugin: /open-config abre o cordis.patch.yml do perfil e falha com clareza', async () => {
+  const previousProfileDir = process.env.DSH_PROFILE_DIR
+  const profileDir = makeTempDir('profile')
+  const configFile = path.join(profileDir, 'cordis.patch.yml')
+  fs.writeFileSync(configFile, '[]\n', 'utf8')
+  process.env.DSH_PROFILE_DIR = profileDir
+  const opened = []
+  const host = createHost({
+    workspaceDir: profileDir,
+    dataDir: path.join(profileDir, 'data', 'hy3d'),
+    openConfig: async (target) => { opened.push(target) },
+  })
+  const { server, base } = await startHttp(host.routes)
+  try {
+    const catalog = await jsonRequest(base, '/api/hy3d/catalog')
+    assert.equal(catalog.json.server.configFile, configFile)
+
+    const response = await jsonRequest(base, '/api/hy3d/open-config', { method: 'POST', body: '{}' })
+    assert.equal(response.status, 200)
+    assert.equal(response.json.ok, true)
+    assert.deepEqual(opened, [configFile])
+    assert.equal(response.json.path, configFile)
+
+    fs.rmSync(configFile)
+    const missing = await jsonRequest(base, '/api/hy3d/open-config', { method: 'POST', body: '{}' })
+    assert.equal(missing.status, 404)
+    assert.equal(missing.json.code, 'ConfigFileMissing')
+    assert.equal(missing.json.details.path, configFile)
+
+    const wrongMethod = await jsonRequest(base, '/api/hy3d/open-config', { method: 'GET' })
+    assert.equal(wrongMethod.status, 405)
+  } finally {
+    await new Promise((resolve) => server.close(resolve))
+    host.dispose()
+    if (previousProfileDir === undefined) delete process.env.DSH_PROFILE_DIR
+    else process.env.DSH_PROFILE_DIR = previousProfileDir
   }
 })

@@ -105,6 +105,13 @@ test('aplicação do cliente: regista tab, título, botão lateral e tipo de tab
   assert.equal(localeRegistrations[0].ns, 'hy3d')
   assert.equal(localeRegistrations[0].dicts.pt.tabGenerate, 'Gerar')
   assert.equal(localeRegistrations[0].dicts.en.tabGenerate, 'Generate')
+  assert.equal(localeRegistrations[0].dicts.fr.tabGenerate, 'Générer')
+  assert.equal(localeRegistrations[0].dicts.es.tabGenerate, 'Generar')
+  assert.equal(localeRegistrations[0].dicts.zh.tabGenerate, '生成')
+  for (const locale of ['pt', 'en', 'fr', 'es', 'zh']) {
+    assert.equal(localeRegistrations[0].dicts[locale].language.length > 0, true, `${locale} sem rótulo de idioma`)
+    assert.equal(localeRegistrations[0].dicts[locale].openConfig.length > 0, true, `${locale} sem botão de configuração`)
+  }
 
   // Todas as funções de limpeza são devolvidas/fechadas.
   assert.ok(effectDisposers.length > 0)

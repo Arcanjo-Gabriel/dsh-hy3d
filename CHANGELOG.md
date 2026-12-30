@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0 — 2026-12-30
+
+- **Idiomas:** painel disponível em português, inglês, **francês**, **espanhol** e **chinês simplificado**, com seletor no topo: Automático (segue o idioma do Harness), Português, English, Français, Español, 中文. A preferência fica em `localStorage: hy3d.language`; os dicionários são também registados no serviço de locale do host e os metadados do Plugin Manager ganharam `locale/fr.json`, `es.json` e `zh.json`.
+- **Abrir configuração:** novo botão no painel (e rota `POST /api/hy3d/open-config`) que abre o `cordis.patch.yml` do perfil ativo no editor predefinido do sistema, com botão para copiar o caminho. O caminho vem de `DSH_PROFILE_DIR` (só host) e nunca é aceite input do utilizador; abrir usa `explorer.exe`/`open`/`xdg-open` sem shell.
+- O estado do host (`/api/hy3d/catalog`) passa a devolver também `server.configFile` para o painel mostrar/copiar o caminho.
+- Erros conhecidos da API/host passam a mostrar uma mensagem traduzida e mantêm a mensagem original em «Detalhes técnicos».
+- Bloco de configuração `- id: hy3d-panel` acrescentado ao `cordis.patch.yml` do perfil ativo com marcadores vazios para `secretId`/`secretKey`/`tokenhubApiKey` e opções de host internacional comentadas (uma única entrada; não duplicar).
+- Testes: 25 host + 3 HTTP + 2 cliente = 30 (novo teste da rota `open-config` e verificação dos dicionários fr/es/zh).
+
 ## 0.2.0 — 2026-12-29
 
 - **Fase 1 completa:** Hy3D 3.6, Hy3D 3.6 flash, Hy3D Polygen Image 3.0 e Polygen Image 3.0 flash passam a gerar via **TokenHub (API Key Bearer, só no host)** com os contratos oficiais documentados; Hy3D 3.1 e Hy3D Express mantêm o transporte **Cloud API TC3-HMAC-SHA256 (SecretId/SecretKey)**.

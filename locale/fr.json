@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Tencent HY 3D",
+    "description": "Générez des maillages 3D avec vos propres identifiants Tencent Cloud HY 3D, conservés sur l’hôte. Catalogue dynamique, dry-run, confirmation payante explicite, historique local et visionneuse 3D intégrée.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -14,6 +14,8 @@ O painel indica separadamente se as credenciais CAM e a API Key TokenHub estão 
 ## O que o painel faz
 
 - **Painel no Harness:** botão «HY 3D» no rodapé da sidebar e aba própria no painel direito; formulário gerado a partir de `config/models.json`.
+- **Idiomas:** seletor no topo com Automático (sistema), Português, English, Français, Español e 中文; a preferência fica guardada no browser.
+- **Credenciais sem complicações:** botão «Abrir ficheiro de configuração» que abre o `cordis.patch.yml` do perfil no editor predefinido, mais «Copiar caminho». As chaves continuam a ser lidas apenas no host.
 - **Entradas:** texto, imagem única e multi-vista conforme o modelo; drag-and-drop e clique para upload (PNG/JPG/WEBP, ≤ 6 MB no original, 128–5000 px por lado, validados no browser e no host). Modelos TokenHub 3.6/3.6 flash em multi-vista e Polygen usam campos de URL pública.
 - **Modos e opções:** Normal, Geometry (geometria branca; textura/PBR desativadas), Sketch (3.1; imagem + prompt opcional), LowPoly (3.1; `PolygonType`, `FaceCount` omitido). Cada controlo só aparece se suportado pelo modelo/modo/entrada.
 - **Custos:** estimativa local em tempo real (créditos; decomposição visível; aviso de que não é cotação oficial). A geração paga exige um segundo clique explícito; o host recusa sem `confirm: true`.

@@ -1,6 +1,6 @@
 {
   "name": "dsh-hy3d",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Gere modelos 3D com os modelos Tencent HY 3D no DeepSeek Harness: SecretId/SecretKey e chave TokenHub apenas no host, catálogo dinâmico, dry-run, histórico local e visualizador 3D integrado.",
   "license": "MIT",

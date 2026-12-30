@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "腾讯 HY 3D",
+    "description": "使用您自己的腾讯云 HY 3D 凭据（仅保存在主机）生成 3D 网格。动态目录、dry-run、明确的付费确认、本地历史记录和内置 3D 查看器。",
+    "detail": "docs/DETAIL.md"
+  }
+}

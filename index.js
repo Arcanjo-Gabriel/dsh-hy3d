@@ -9,6 +9,7 @@
  */
 import fs from 'node:fs'
 import path from 'node:path'
+import { spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { loadCatalog } from './lib/catalog.js'
 import { HistoryStore, GEN_ID_RE, mimeForFile } from './lib/history.js'
@@ -75,6 +76,24 @@ export function readCredentials(config = {}) {
   // Pares cruzados (ex.: ID num par e Key noutro) não são aceites; pedir o par completo.
   if (missing.length === 0) missing.push(idEnv, keyEnv)
   return { ...tokenhub, configured: false, secretId: null, secretKey: null, source: null, idEnv, keyEnv, missing }
+}
+
+/** Caminho do cordis.patch.yml do perfil ativo (o ficheiro onde o utilizador põe a config). */
+export function resolveProfilePatchPath(env = process.env) {
+  const profileDir = typeof env.DSH_PROFILE_DIR === 'string' && env.DSH_PROFILE_DIR.length > 0 ? env.DSH_PROFILE_DIR : null
+  if (!profileDir) return null
+  return path.join(profileDir, 'cordis.patch.yml')
+}
+
+/** Abre um ficheiro no programa predefinido do sistema (sem shell, sem interpretar o caminho). */
+export function openWithSystem(filePath, { platform = process.platform, spawnImpl = spawn } = {}) {
+  const child = platform === 'win32'
+    ? spawnImpl('explorer.exe', [filePath], { detached: true, stdio: 'ignore', windowsHide: true })
+    : platform === 'darwin'
+      ? spawnImpl('open', [filePath], { detached: true, stdio: 'ignore' })
+      : spawnImpl('xdg-open', [filePath], { detached: true, stdio: 'ignore' })
+  if (child && typeof child.unref === 'function') child.unref()
+  return true
 }
 
 function sendJson(res, status, payload) {
@@ -200,6 +219,7 @@ export function apply(ctx, config = {}) {
     },
     dataDir,
     historyDir: history.rootDir,
+    configFile: resolveProfilePatchPath(),
     config: {
       pollIntervalMs: service.config.pollIntervalMs,
       pollTimeoutMs: service.config.pollTimeoutMs,
@@ -306,6 +326,43 @@ export function apply(ctx, config = {}) {
         sendJson(res, 200, { balance: await service.balance() })
       }),
     }, 'balance')
+
+    register({
+      kind: 'exact',
+      path: `${API_PREFIX}/open-config`,
+      handler: guarded(async (req, res) => {
+        if (req.method !== 'POST') { res.writeHead(405, { allow: 'POST' }); res.end(); return }
+        await readJsonBody(req)
+        const configPath = resolveProfilePatchPath()
+        if (configPath === null) {
+          sendJson(res, 404, {
+            error: 'Não foi possível localizar o perfil do Harness (DSH_PROFILE_DIR em falta). Abra manualmente o cordis.patch.yml do perfil.',
+            code: 'ProfileUnknown',
+          })
+          return
+        }
+        if (!fs.existsSync(configPath)) {
+          sendJson(res, 404, {
+            error: `O ficheiro de configuração ainda não existe: ${configPath}`,
+            code: 'ConfigFileMissing',
+            details: { path: configPath },
+          })
+          return
+        }
+        const opener = typeof config.openConfig === 'function' ? config.openConfig : openWithSystem
+        try {
+          await opener(configPath)
+        } catch (error) {
+          sendJson(res, 500, {
+            error: `Não foi possível abrir o ficheiro no editor predefinido: ${error?.message ?? error}`,
+            code: 'OpenFailed',
+            details: { path: configPath },
+          })
+          return
+        }
+        sendJson(res, 200, { ok: true, opened: true, path: configPath })
+      }),
+    }, 'open-config')
 
     register({
       kind: 'prefix',

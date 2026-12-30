@@ -79,6 +79,11 @@ As variáveis são lidas no processo do host ao carregar o plugin; reinicie/reca
 4. Se os nomes dos campos forem diferentes, altere apenas `buildPayload`, `interpretQueryResponse` ou `extractQueryFiles` em `adapters/tencent_hy3d.js`. Os mapeamentos estão comentados por estilo.
 5. `api.confirmed: false` mantém o modelo visível para dry-run, mas o host recusa a submissão paga (`ContractNotConfirmed`) sem qualquer chamada de rede.
 
+## Onde ficam as credenciais
+
+- **Recomendado:** variáveis de ambiente do processo do Harness (`TENCENTCLOUD_SECRET_ID`, `TENCENTCLOUD_SECRET_KEY`, `TENCENT_TOKENHUB_API_KEY`).
+- **Alternativa:** bloco `- id: hy3d-panel` em `cordis.patch.yml` do perfil (o painel tem o botão «Abrir ficheiro de configuração» que abre esse ficheiro) com `secretId`, `secretKey`, `tokenhubApiKey` e, se aplicável, `tokenhubHost`/`ai3dHost`. Fica em texto simples no disco; use **uma única** entrada `hy3d-panel`.
+
 ## Fase 2 (não ativar ainda)
 
 `hy-world-2.1-scene`, `hy-world-2.1-panorama` e `hy-nomas-v1.0` têm `state: "prepared"`. Botões desativados e validação do host recusa-os. Precisam de adaptador e visualizador próprios (cena/panorama 360°). A documentação pública do Hy-World 2.1 usa TokenHub com API Key em `/v1/wand/hunyuan-video/world2-scene` e tarifa indicada de 1,6 USD por milhão de tokens; confirmar o contrato e o visualizador antes de os ativar.
